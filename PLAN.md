@@ -1,12 +1,12 @@
 # Plan and status
 
-**Now:** Phase 0 built. Waiting for the interview questions, then "next".
-**Next step:** Phase 1, starting with the xyxy/xywh task.
+**Now:** the first 3 Repair tasks are built. The difficulty gate needs a model to run.
+**Next step:** the agent loop with both sandboxes (Phase 2), then the gate, then 5 more tasks.
 
 | Phase | Status |
 | --- | --- |
 | 0 Setup | Exit check passed on 2026-12-27, locally and in [CI](https://github.com/ishaannk/silentcv/actions/runs/52083684113) |
-| 1 First 8 Repair tasks | Not started |
+| 1 First 8 Repair tasks | 3 of 8 built. Gate not run yet |
 | 2 Agent loop, tracing, Diagnose generator | Not started |
 | 3 Full benchmark | Not started |
 | 4 Fine-tuning | Not started |
@@ -33,7 +33,11 @@
 - **Python 3.12** everywhere, base image pinned by digest.
 - **Every task gets an oracle run (must score 1) and a do-nothing run (must score 0).**
 - **The difficulty gate runs after 3 tasks, not 8** (agreed 2026-12-27), so we learn early if tasks are
-  too easy. The pass mark for 3 tasks must be fixed before the gate runs.
+  too easy. The pass mark is in `PREREGISTRATION.md`.
+- **The assistant builds everything first, the user studies afterwards** (2026-12-27). See `LEARN.md`.
+- **Grading isolation:** `tests/grade.py` runs the agent's code as an unprivileged user and computes the
+  score itself. The same file is copied into every task.
+- **Shared image layers:** all task Dockerfiles start with the same lines, so Docker stores PyTorch once.
 - `PROMPT.md` stays out of git because it holds personal planning.
 - The name `silentcv` was unused on GitHub, PyPI and Hugging Face on 2026-12-27. It is not reserved.
 
@@ -46,8 +50,8 @@
    gate is 8 tasks x 3 attempts x 20 = 480 requests per model: 5 days on Groq, 10 on OpenRouter.
    30 tasks would be 1,800 requests: 18 and 36 days. Token limits may bind sooner. Proposal: run most
    Repair evaluation on open models in vLLM on Kaggle.
-3. **Verifiers that import agent code** run untrusted code next to the hidden tests, even in a separate
-   container. Solve this in the first Phase 1 task.
+3. **Untrusted agent code in the verifier.** Handled by the grading isolation above, and tested with
+   `cheats/attack_grader.sh`. This covers the attacks we wrote, not every possible one.
 4. **Harbor start-up cost.** The smoke task took 55 s, of which the agent ran for under 3 s. Run tasks
    in parallel.
 5. **Docker layer race.** One do-nothing run failed to build its verifier with "parent snapshot does not
@@ -55,7 +59,8 @@
    deletes its images after use. The tests now keep both images under a permanent tag. The cause is
    inferred: the error never came back, even without the fix, so the fix is not proven. Evaluation runs
    must build the tags first too, and must report build errors separately, never as a failed attempt.
-6. **Disk:** 47 GB free on 2026-12-27.
+6. **Disk:** free space fell from 47 GB to 36 GB on 2026-12-27 while building the first tasks. Ask before
+   the next big build.
 
 ## Prior work to credit (abstracts and pages read, not full papers)
 

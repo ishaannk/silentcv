@@ -13,6 +13,7 @@ full brief and wins over this summary.
 - Fast tests: `uv run pytest -m "not docker"`
 - All tests (needs Docker): `uv run pytest`
 - Lint a task: `uv run harbor lint --extend-select unpinned-image tasks/<name>`
+- Check all tasks against the oracle and the cheats: `uv run python scripts/check_tasks.py`
 - Run a task: `uv run harbor run -p tasks/<name> -a oracle`
 - On Windows set `PYTHONUTF8=1` before calling Harbor directly.
 
