@@ -58,6 +58,9 @@ To be written after the gate and before the evaluation.
 - 2026-12-27: Groq's free plan cannot run Repair. In a trial with `gpt-oss-120b` on `leaf-doctor`, a request
   reached 10,081 tokens and the plan allows 8,000. The trial is not counted. The second gate model must
   run on Kaggle.
+- 2026-12-27: `qwen/qwen3.8-27b` is dropped from the Groq runs after 5 answers. Its limit is 1,000 output
+  tokens per minute, so requests with our 3,500 token limit are refused. We did not lower the limit for one
+  model only. Its 5 answers are not used.
 - 2026-12-27: the first run of the Diagnose baselines was cut off at its time limit. Its answers were not saved,
   only the printed summaries of two baselines: 0 to 9% correct. We run all three baselines again with
   the same prompts and settings, but with one model copy per GPU. The definitions above did not change.
