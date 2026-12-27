@@ -55,7 +55,8 @@ def main():
     rows, wrong = [], 0
     for (task, script), result in zip(plan, results):
         name = "oracle" if script.stem == "solve" else script.stem
-        ok = result["passed"] == (name == "oracle")
+        # A crash or a timeout is never fine: these cheats must fail because of their score.
+        ok = result["passed"] == (name == "oracle") and result["error"] is None
         wrong += not ok
         rows.append({"backend": args.backend, "task": task, "attempt": name, "as_expected": ok, **result})
         print("ok   " if ok else "WRONG", f"{task:16} {name:14} score {result['score']:.3f}", result["error"] or "")

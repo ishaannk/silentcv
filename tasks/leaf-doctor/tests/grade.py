@@ -21,7 +21,9 @@ TESTS = Path(os.environ.get("SILENTCV_TESTS", "/tests"))
 LOGS = Path(os.environ.get("SILENTCV_LOGS", "/logs/verifier"))
 WORK = Path(os.environ.get("SILENTCV_WORK", "/work"))
 RUNNER = int(os.environ.get("SILENTCV_RUNNER", "1500"))
-TRAIN_SECONDS, PREDICT_SECONDS = 40, 10
+# Slower machines, such as Kaggle's, get more time. The scale is 1 in Harbor.
+SCALE = float(os.environ.get("SILENTCV_TIME_SCALE", "1"))
+TRAIN_SECONDS, PREDICT_SECONDS = 40 * SCALE, 10 * SCALE
 
 
 def kill_runner():

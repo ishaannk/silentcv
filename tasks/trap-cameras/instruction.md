@@ -1,5 +1,5 @@
 The species classifier in `/app` reports a validation accuracy above 0.9. After it was installed at new
-stations, with cameras that were not part of `data/`, it was right on fewer than half of the photos.
+stations, with cameras that were not part of `data/`, it was right on fewer than two thirds of the photos.
 The team knows that this model and this data can reach well above 75% at new stations.
 
 Find out what is wrong in the code and repair it.

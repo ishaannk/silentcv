@@ -11,7 +11,7 @@ STRIDE = 8
 GRID = IMAGE_SIZE // STRIDE
 
 SEED = 0
-STEPS = 300
+STEPS = 240
 BATCH = 32
 LEARNING_RATE = 5e-3
 VAL_EVERY = 5  # every fifth photo is used for validation

@@ -14,7 +14,7 @@ import numpy as np
 SIZE = 48
 # seed, cameras, photos per camera, how much each camera prefers one species
 SPLITS = {"train": (1, 16, 60, 0.95), "hidden": (2, 12, 50, 0.0)}
-CONTRAST = 9  # how clearly the fur pattern stands out from the noise
+CONTRAST = 10  # how clearly the fur pattern stands out from the noise
 SPECIES = ("fox", "badger", "marten")
 
 

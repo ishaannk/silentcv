@@ -1,13 +1,13 @@
 # Plan and status
 
 **Now:** the first 3 Repair tasks are built. The difficulty gate needs a model to run.
-**Next step:** the agent loop with both sandboxes (Phase 2), then the gate, then 5 more tasks.
+**Next step:** the gate on Kaggle with a 4-bit Qwen3.6-35B-A3B in vLLM, or with free API keys. Then 5 more tasks.
 
 | Phase | Status |
 | --- | --- |
 | 0 Setup | Exit check passed on 2026-12-27, locally and in [CI](https://github.com/ishaannk/silentcv/actions/runs/52083684113) |
 | 1 First 8 Repair tasks | 3 of 8 built. Gate not run yet |
-| 2 Agent loop, tracing, Diagnose generator | Not started |
+| 2 Agent loop, tracing, Diagnose generator | Code done. Both sandboxes agree on the first 3 tasks. Diagnose logs are being made |
 | 3 Full benchmark | Not started |
 | 4 Fine-tuning | Not started |
 | 5 vLLM serving | Not started |
@@ -59,7 +59,10 @@
    deletes its images after use. The tests now keep both images under a permanent tag. The cause is
    inferred: the error never came back, even without the fix, so the fix is not proven. Evaluation runs
    must build the tags first too, and must report build errors separately, never as a failed attempt.
-6. **Disk:** free space fell from 47 GB to 36 GB on 2026-12-27 while building the first tasks. Ask before
+6. **Slow machines.** On Kaggle, 4 of 12 checks first ran into the training time limit and scored 0 for that
+   reason alone. Timeouts now count as errors in `scripts/check_tasks.py`, and `SILENTCV_TIME_SCALE` gives
+   slow machines more time. Scores can also differ slightly between processors, so we compare pass or fail.
+7. **Disk:** free space fell from 47 GB to 36 GB on 2026-12-27 while building the first tasks. Ask before
    the next big build.
 
 ## Prior work to credit (abstracts and pages read, not full papers)
