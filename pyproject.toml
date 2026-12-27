@@ -1,0 +1,16 @@
+[project]
+name = "silentcv"
+version = "0.0.1"
+description = "A benchmark of computer vision pipelines that fail silently."
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = ["harbor==0.31.0", "pytest==9.2.0"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["docker: needs a running Docker daemon"]

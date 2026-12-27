@@ -1,0 +1,21 @@
+schema_version = "1.4"
+artifacts = ["/app/answer.txt"]
+
+[task]
+name = "silentcv/smoke"
+version = "0.0.1"
+description = "Empty task that proves the Harbor setup works. Not part of the benchmark."
+keywords = ["smoke"]
+
+[agent]
+timeout_sec = 60.0
+
+[environment]
+network_mode = "no-network"
+build_timeout_sec = 600.0
+cpus = 1
+memory_mb = 512
+
+[verifier]
+timeout_sec = 60.0
+environment_mode = "separate"

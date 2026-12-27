@@ -1,0 +1,46 @@
+# silentcv: working rules
+
+An open-source benchmark of computer vision pipelines that fail silently: the code runs, but accuracy
+is wrong. Two tracks: **Diagnose** (name bug class, file and line as JSON) and **Repair** (an agent
+fixes the pipeline, a hidden test checks accuracy). Later we fine-tune a small model on Diagnose.
+
+Read `PLAN.md` first: phase status, decisions, next step. `PROMPT.md` (local only, not in git) has the
+full brief and wins over this summary.
+
+## Commands
+
+- Install: `uv sync`
+- Fast tests: `uv run pytest -m "not docker"`
+- All tests (needs Docker): `uv run pytest`
+- Lint a task: `uv run harbor lint --extend-select unpinned-image tasks/<name>`
+- Run a task: `uv run harbor run -p tasks/<name> -a oracle`
+- On Windows set `PYTHONUTF8=1` before calling Harbor directly.
+
+## Constraints
+
+- Budget is $0. No payment card, paid credits or trials that start billing. If blocked, offer a free way.
+- Windows 11 laptop, no NVIDIA GPU, little free disk. Ask before anything uses more than 5 GB.
+- Tasks run on CPU with no network. The verifier finishes in under 60 s. Data is small, synthetic, seeded.
+- Hidden tests never enter the agent's workspace. Use Harbor's separate verifier.
+- Kaggle has no Docker: the agent loop needs a Docker backend and a subprocess backend that agree.
+- Kaggle T4: float16 only, no FlashAttention 2, merge LoRA before serving, checkpoint often.
+- Free APIs: cache responses, make runs resumable, back off on 429, print the request count before a
+  run. Never rotate accounts or keys. Re-check limits in official docs before relying on them.
+
+## Honesty
+
+- Every published number comes from a file in `results/`. Never estimate or round up. Use `__` until it exists.
+- Write `PREREGISTRATION.md` before evaluating, and record later changes. Publish negative results.
+- Never use or imitate material from past employers or contracts. If unsure, ask.
+- Credit prior work and say exactly how we differ.
+
+## Working together
+
+- One phase at a time. Show evidence for the exit check, then wait for "next".
+- Before a phase: explain new ideas in simple English, under 300 words, with one free official link.
+- Parts marked **[ME]** are written by the user. Give a signature, a failing test and hints, then review.
+  Show a full solution only if asked twice.
+- After a phase: ask 5 interview questions, one at a time. Correct honestly. Save to `LEARN.md`.
+- Prefer simple code. No abstraction until something needs it.
+- Small commits. Never commit keys. Ask before creating a public repo, pushing, publishing or opening a PR.
+- Keep this file and `PLAN.md` up to date.

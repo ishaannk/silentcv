@@ -1,0 +1,66 @@
+# Plan and status
+
+**Now:** Phase 0 built. Waiting for the interview questions, then "next".
+**Next step:** Phase 1, starting with the xyxy/xywh task.
+
+| Phase | Status |
+| --- | --- |
+| 0 Setup | Exit check passed on 2026-12-27 (local only, CI has not run on GitHub yet) |
+| 1 First 8 Repair tasks | Not started |
+| 2 Agent loop, tracing, Diagnose generator | Not started |
+| 3 Full benchmark | Not started |
+| 4 Fine-tuning | Not started |
+| 5 vLLM serving | Not started |
+| 6 Publish | Not started |
+| 7 Interviews | Not started |
+
+## Free limits, checked 2026-12-27 in official docs
+
+| Service | Limit |
+| --- | --- |
+| [Kaggle GPU](https://www.kaggle.com/docs/efficient-gpu-usage) | 30 h a week, sometimes more. [12 h per session, P100 or 2x T4, 20 GB saved output, 20 min idle limit while editing](https://www.kaggle.com/docs/notebooks) |
+| [OpenRouter](https://openrouter.ai/docs/api/reference/limits) `:free` models | 20 requests a minute, 50 a day |
+| [Groq](https://console.groq.com/docs/rate-limits) | gpt-oss-120b, gpt-oss-20b, qwen3.8-27b: 10 requests a minute, 100 a day, 8K tokens a minute, 200K tokens a day, each. The page is ambiguous about which plan the table shows, so confirm in the account |
+| [Gemini API](https://ai.google.dev/gemini-api/docs/rate-limits) | Free tier exists. Numbers are only shown inside AI Studio: `__` |
+| [Hugging Face](https://huggingface.co/docs/hub/storage-limits) | Public storage free, "best-effort" |
+| [GitHub Actions](https://docs.github.com/en/billing/concepts/product-billing/github-actions) | Standard runners free on public repos |
+| [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) | Site up to 1 GB, 100 GB a month soft bandwidth limit |
+
+## Decisions
+
+- **Harbor 0.31.0, pinned in `uv.lock`.** The global install is 0.18.0 and is left alone. New tasks use
+  schema 1.4 and a separate verifier container by default.
+- **Python 3.12** everywhere, base image pinned by digest.
+- **Every task gets an oracle run (must score 1) and a do-nothing run (must score 0).**
+- `PROMPT.md` stays out of git because it holds personal planning.
+- The name `silentcv` was unused on GitHub, PyPI and Hugging Face on 2026-12-27. It is not reserved.
+
+## Risks
+
+1. **Tasks too easy.** [ZenML's ML training ops benchmark](https://www.zenml.io/benchmarks/ml-training-ops.md)
+   stopped because frontier agents solved nearly every task. Proposal: run the difficulty gate after
+   3 tasks, not 8.
+2. **Free API quota.** Assuming about 20 requests per attempt (a guess, to be measured), the Phase 1
+   gate is 8 tasks x 3 attempts x 20 = 480 requests per model: 5 days on Groq, 10 on OpenRouter.
+   30 tasks would be 1,800 requests: 18 and 36 days. Token limits may bind sooner. Proposal: run most
+   Repair evaluation on open models in vLLM on Kaggle.
+3. **Verifiers that import agent code** run untrusted code next to the hidden tests, even in a separate
+   container. Solve this in the first Phase 1 task.
+4. **Harbor start-up cost.** The smoke task took 55 s, of which the agent ran for under 3 s. Run tasks
+   in parallel.
+5. **Docker layer race.** One do-nothing run failed to build its verifier with "parent snapshot does not
+   exist". The missing layer was `WORKDIR /app`, shared by the agent and verifier images, and Harbor
+   deletes its images after use. The tests now keep both images under a permanent tag. The cause is
+   inferred: the error never came back, even without the fix, so the fix is not proven. Evaluation runs
+   must build the tags first too, and must report build errors separately, never as a failed attempt.
+6. **Disk:** 47 GB free on 2026-12-27.
+
+## Prior work to credit (abstracts and pages read, not full papers)
+
+- BuggyMLE, [arXiv 2611.25088](https://arxiv.org/abs/2611.25088): 6,600+ bug-injected ML repositories,
+  with a model fine-tuned on them. Closest to us.
+- ZenML ML training ops: 24 tasks on distributed training faults, stopped.
+- The Silent Failures in Agentic Data Science, [arXiv 2610.14115](https://arxiv.org/abs/2610.14115):
+  mistakes that agents make themselves, such as leakage. Found by search, not read yet.
+- DeepFix, [arXiv 2603.14099](https://arxiv.org/abs/2603.14099): a testing tool for ML workflows that
+  includes vision checks. Found by search, not read yet.

@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+kaggle.json
+jobs/
+# Private planning file, kept local. See PLAN.md.
+PROMPT.md
