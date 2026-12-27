@@ -43,6 +43,8 @@
   (less used), Qwen3.5-2B and 4B (newer mixed attention, more risk on a T4), Qwen2.5-Coder-3B (licence is
   not Apache).
 - **TRL defaults that would have hurt us:** `max_length` is 1024 and cuts off our answers, and `bf16` is on.
+- **Qwen3.6-35B-A3B in 4 bits fits two T4s, but only just:** the weights take 10.7 GB per card. The first try
+  left 0.12 GB for the KV cache and 0.42 GB was needed. The gate job uses more of the card and no graph cache.
 - `PROMPT.md` stays out of git because it holds personal planning.
 - The name `silentcv` was unused on GitHub, PyPI and Hugging Face on 2026-12-27. It is not reserved.
 

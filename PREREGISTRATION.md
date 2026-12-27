@@ -6,6 +6,10 @@ Written before any model was run. Later changes go into the log at the bottom, w
 
 - **Tasks:** `shelf-detector`, `leaf-doctor` and `trap-cameras`, version 0.1.0.
 - **Models:** the two strongest models we can use for free on the day. Names are added here before the run.
+  1. `QuantTrio/Qwen3.6-35B-A3B-AWQ`, a 4-bit version of Qwen3.6-35B-A3B, in vLLM on two Kaggle T4s, with
+     thinking on, at most 40 turns and temperature 0.7. Its context is 65,536 tokens, or 40,960 if that
+     does not fit into memory.
+  2. To be added.
 - **Attempts:** 3 per task and model, so 18 in total.
 - **Solved task:** at least 2 of 3 attempts get reward 1.
 - **Too easy:** one of the models solves all 3 tasks. We then make the tasks harder and repeat the gate
