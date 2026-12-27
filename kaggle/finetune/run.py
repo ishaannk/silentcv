@@ -43,6 +43,7 @@ while waiting or running:
         else:
             shell(f"mkdir -p {work}/seed{seed} && cp -r /tmp/seed{seed}/adapter /tmp/seed{seed}/log.json {work}/seed{seed}/")
 
+serve_model.save_as_we_go("diagnose")
 serve_model.install()
 for seed in SEEDS:
     if seed in failed:
@@ -55,6 +56,5 @@ for seed in SEEDS:
     finally:
         server.terminate()
         server.wait()
-        shell(f"cp -r /root/silentcv/results/diagnose {work}/ || true")
 if failed:
     sys.exit(f"training failed for seeds {failed}")

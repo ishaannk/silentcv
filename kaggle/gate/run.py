@@ -14,11 +14,7 @@ sys.path.insert(0, "/root/silentcv/kaggle")
 import serve_model  # noqa: E402
 
 serve_model.shell("cd /root/silentcv && git log -1 --format='commit %H' && bash kaggle/setup_repo.sh")
-# Write straight into the notebook's output, so that nothing is lost if the session ends early.
-serve_model.shell(
-    "cd /root/silentcv && mkdir -p /kaggle/working/gate /kaggle/working/cache && "
-    "ln -s /kaggle/working/gate results/gate && ln -s /kaggle/working/cache cache"
-)
+serve_model.save_as_we_go("gate")
 serve_model.install()
 server = None
 for number, option in enumerate(OPTIONS):

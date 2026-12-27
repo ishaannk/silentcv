@@ -10,6 +10,7 @@ sys.path.insert(0, "/root/silentcv/kaggle")
 import serve_model  # noqa: E402
 
 serve_model.shell("cd /root/silentcv && git log -1 --format='commit %H'")
+serve_model.save_as_we_go("diagnose")
 serve_model.install()
 server = serve_model.start(MODEL, "--max-model-len", "24576", "--max-num-seqs", "16", "--reasoning-parser", "qwen3",
                            "--tool-call-parser", "hermes")  # fmt: skip
@@ -20,4 +21,3 @@ try:
     serve_model.shell(f"{base} --name qwen3-4b_thinking --max-tokens 8192")
 finally:
     server.terminate()
-    serve_model.shell("cp -r /root/silentcv/results/diagnose /kaggle/working/ || true")

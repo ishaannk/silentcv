@@ -17,6 +17,15 @@ def shell(command):
     subprocess.run(["bash", "-c", command], check=True)
 
 
+def save_as_we_go(kind):
+    """Let results and cached answers land in the notebook's output at once. A session that is cut off at
+    its time limit then keeps everything that was finished."""
+    shell(
+        f"cd /root/silentcv && mkdir -p results /kaggle/working/{kind} /kaggle/working/cache && "
+        f"ln -s /kaggle/working/{kind} results/{kind} && ln -s /kaggle/working/cache cache"
+    )
+
+
 def install():
     shell("pip install -q uv && uv venv -q --python 3.12 /opt/vllm")
     shell("uv pip install -q --python /opt/vllm/bin/python vllm --torch-backend=auto")
