@@ -32,14 +32,16 @@
   schema 1.4 and a separate verifier container by default.
 - **Python 3.12** everywhere, base image pinned by digest.
 - **Every task gets an oracle run (must score 1) and a do-nothing run (must score 0).**
+- **The difficulty gate runs after 3 tasks, not 8** (agreed 2026-12-27), so we learn early if tasks are
+  too easy. The pass mark for 3 tasks must be fixed before the gate runs.
 - `PROMPT.md` stays out of git because it holds personal planning.
 - The name `silentcv` was unused on GitHub, PyPI and Hugging Face on 2026-12-27. It is not reserved.
 
 ## Risks
 
 1. **Tasks too easy.** [ZenML's ML training ops benchmark](https://www.zenml.io/benchmarks/ml-training-ops.md)
-   stopped because frontier agents solved nearly every task. Proposal: run the difficulty gate after
-   3 tasks, not 8.
+   stopped because frontier agents solved nearly every task. See the difficulty gate
+   decision above.
 2. **Free API quota.** Assuming about 20 requests per attempt (a guess, to be measured), the Phase 1
    gate is 8 tasks x 3 attempts x 20 = 480 requests per model: 5 days on Groq, 10 on OpenRouter.
    30 tasks would be 1,800 requests: 18 and 36 days. Token limits may bind sooner. Proposal: run most
