@@ -1,0 +1,14 @@
+{
+  "box_format": "Boxes in one format (x, y, width, height or corners or centre) are read or converted as if they were in another format.",
+  "group_leakage": "Samples that belong together (same patient, machine, place, ...) are split over training and evaluation.",
+  "channel_order": "Red and blue are swapped (BGR and RGB) in one place compared with how the model was trained.",
+  "inference_normalisation": "When the trained model is used, the input is scaled or normalised differently than in training.",
+  "boxes_not_augmented": "An augmentation changes the image, but the boxes are not changed with it.",
+  "label_offset": "Class numbers are shifted, so a prediction is given the name of a neighbouring class.",
+  "train_mode_at_eval": "The model is not in evaluation mode when it is evaluated, so dropout and batch statistics stay active.",
+  "nms_across_classes": "Non-maximum suppression removes overlapping boxes of different classes.",
+  "threshold_on_test": "A threshold or setting is chosen on the same test data that is used for the final score.",
+  "export_preprocessing": "The exported model (for example ONNX) gets input that was prepared differently than in training.",
+  "resize_without_boxes": "The image is resized, but the boxes are not scaled with it.",
+  "class_weight_order": "The class weights of the loss are in a different order than the class numbers."
+}

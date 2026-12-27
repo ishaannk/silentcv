@@ -1,0 +1,3 @@
+{"data": "classification", "group": "field", "rename": {
+ "settings": ["cfg", "options"], "pipeline": ["steps", "flow"], "leaves": ["crops", "plants"], "disease": ["condition", "state"],
+ "network": ["cnn", "backbone"], "Settings": ["Config", "Options"], "load_leaf": ["open_leaf", "fetch"], "alarm": ["trigger", "alert"]}}

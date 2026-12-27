@@ -1,0 +1,3 @@
+{"data": "detection", "group": "route", "rename": {
+ "RoadScenes": ["StreetData", "DriveDataset", "RoadData"], "Sign": ["Target", "Label"], "signs": ["targets", "marks"], "Detector": ["SignNet", "RoadNet"],
+ "scene": ["photo", "view"], "roads": ["streets", "drives"], "training": ["run_training", "optimise"], "device_app": ["car_app", "onboard"], "transforms": ["changes", "augmentation"]}}

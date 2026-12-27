@@ -1,0 +1,3 @@
+{"data": "detection", "group": "store", "rename": {
+ "corners": ["xyxy", "edges"], "frames": ["images", "pictures"], "frame": ["image", "picture"], "geometry": ["boxes_util", "geom"],
+ "detector": ["net", "model"], "learn": ["train", "fit"], "goods": ["samples", "dataio"], "decode": ["to_detections", "unpack"], "suppress": ["nms", "remove_doubles"]}}

@@ -1,0 +1,4 @@
+{"data": "classification", "group": "machine", "rename": {
+ "photo": ["img", "picture", "shot"], "photos": ["imgs", "pictures", "shots"], "targets": ["ys", "truth", "kinds"],
+ "net": ["model", "classifier"], "loading": ["dataio", "inputs", "read_parts"], "fit": ["train", "learn"],
+ "read_photo": ["load_image", "open_photo"], "prepare": ["to_input", "preprocess"], "SIDE": ["SIZE", "INPUT_SIDE"]}}

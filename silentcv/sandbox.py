@@ -158,7 +158,7 @@ class FolderSandbox(Sandbox):
         }  # fmt: skip
         env = os.environ | {k: str(v) for k, v in folders.items()} | {"SILENTCV_RUNNER": str(self.user)}
         script = self.prepared[self.task] / "tests" / "grade.py"
-        subprocess.run([sys.executable, script], env=env, check=True, capture_output=True, timeout=120)
+        subprocess.run([sys.executable, script], env=env, check=True, capture_output=True, timeout=600)
         return json.loads((self.root / "logs" / "details.json").read_text())
 
     def close(self):

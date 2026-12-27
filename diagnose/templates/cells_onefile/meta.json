@@ -1,0 +1,3 @@
+{"data": "detection", "group": "dish", "rename": {
+ "cells": ["blobs", "bodies"], "plates": ["images", "micrographs"], "spots": ["rects", "regions"], "CellFinder": ["Finder", "BlobNet"],
+ "assay": ["experiment", "study"], "report": ["lab_report", "summary"], "as_input": ["encode_plate", "to_model"], "PIXELS": ["RESOLUTION", "EDGE"]}}

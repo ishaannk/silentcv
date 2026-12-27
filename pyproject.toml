@@ -16,3 +16,8 @@ package = false
 testpaths = ["tests"]
 pythonpath = ["."]
 markers = ["docker: needs a running Docker daemon"]
+
+[tool.ruff]
+line-length = 120
+# Templates hold placeholders and imports that only the buggy lines use.
+extend-exclude = ["diagnose/templates"]

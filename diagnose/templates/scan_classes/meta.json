@@ -1,0 +1,4 @@
+{"data": "classification", "group": "patient", "rename": {
+ "ScanDataset": ["Scans", "SlideDataset", "ScanFolder"], "ScanNet": ["Network", "SmallNet"], "Normaliser": ["Scaler", "Standardise"],
+ "records": ["entries", "samples", "items"], "scan": ["image", "slide"], "dataset": ["scans", "data_set"], "engine": ["trainer", "training"],
+ "network": ["net", "architecture"], "evaluate": ["score", "validate"], "deploy": ["inference", "service"], "cutoff": ["limit", "bar"]}}

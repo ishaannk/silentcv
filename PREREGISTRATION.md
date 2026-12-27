@@ -13,6 +13,25 @@ Written before any model was run. Later changes go into the log at the bottom, w
 - **Not counted as attempts:** runs that end because of an API limit or a Docker error. They are repeated,
   and we report how many there were. A model that runs out of turns or time has failed.
 
+## Diagnose track
+
+- **Instances:** made by `diagnose/generate.py` from 6 program templates and 12 bug families. Every
+  program contains exactly one bug and every log comes from a real run.
+- **Never seen in training:** the families `class_weight_order`, `nms_across_classes`,
+  `resize_without_boxes` and `train_mode_at_eval`, and the templates `crop_config` and `cells_onefile`.
+- **Splits:** `train` 440, `dev` 60, `test_family` 100 (new bugs, known templates), `test_template` 80
+  (known bugs, new templates), `test_both` 60 (new bugs, new templates).
+- **Main metric:** share of correct answers on `test_family` and `test_both` together. An answer is correct
+  when the bug class and the file are right and the line is at most 2 away.
+- **Also reported:** each split alone, and class, file and line separately.
+- **Intervals:** 95% bootstrap over instances. Instances from one template are alike, so these intervals are
+  probably too narrow. We say so next to the results.
+- **Known limits:** all prompts list the 12 classes, including the held-out ones. The held-out set has only
+  4 families and 2 templates. Detection scores are often close to 1.0, so those logs reveal little.
+- **Fine-tuning helps** if the lower end of the 95% interval for the paired difference to the better of the
+  two baselines (untouched model, few-shot prompt) is above 0 on the main metric. Otherwise we report
+  that it did not help.
+
 ## Main evaluation (Phase 3)
 
 To be written after the gate and before the evaluation.
