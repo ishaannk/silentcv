@@ -8,4 +8,5 @@ pip install -q uv
 uv venv -q --python 3.12 /opt/tasks
 uv pip install -q --python /opt/tasks/bin/python torch==2.16.0+cpu numpy==2.5.5 opencv-python-headless==5.1.0.95 \
   --extra-index-url https://download.pytorch.org/whl/cpu
-chmod -R a+rX /opt
+# Not all of /opt: Kaggle's GPU machines have a read-only folder in it.
+chmod a+rx /opt && chmod -R a+rX /opt/python /opt/tasks

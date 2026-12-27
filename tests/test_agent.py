@@ -2,12 +2,14 @@
 
 import json
 import threading
+import time
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
 import pytest
 
 from silentcv.agent import OUTPUT_LIMIT, shorten, solve
 from silentcv.llm import BudgetExceeded, Client
+from silentcv.sandbox import DockerSandbox, build_images
 from silentcv.stats import bootstrap_interval, pass_at_k
 from silentcv.trace import Trace
 
@@ -133,3 +135,19 @@ def test_bootstrap_interval():
     assert bootstrap_interval([1, 1, 1]) == (1, 1)
     low, high = bootstrap_interval([0, 1] * 50)
     assert 0.38 < low < 0.42 and 0.58 < high < 0.62  # theory: 0.5 +- 1.96 * 0.05
+
+
+@pytest.mark.docker
+def test_sandbox_does_not_wait_for_background_processes():
+    build_images("smoke")
+    sandbox = DockerSandbox("smoke")
+    try:
+        start = time.monotonic()
+        assert sandbox.run("sleep 60 & echo started", 30) == "started\n"
+        assert "[stopped after 1 seconds]" in sandbox.run("echo early; sleep 60", 1)
+        assert "[exit code 3]" in sandbox.run("exit 3", 30)
+        sandbox.write_file("notes/a.txt", "it's $HOME\n")
+        assert sandbox.run("cat notes/a.txt", 30) == "it's $HOME\n"
+        assert time.monotonic() - start < 25
+    finally:
+        sandbox.close()

@@ -19,8 +19,17 @@ from pathlib import Path
 
 TASKS = Path(__file__).parent.parent / "tasks"
 LIMITS = ["--network", "none", "--cpus", "1", "--memory", "2g"]
-# Runs a command with a time limit and returns its output, errors included, and its exit code.
-WRAPPER = 'timeout -k 5 "$1" bash -c "$2" 2>&1 </dev/null | head -c 1000000; exit ${PIPESTATUS[0]}'
+# Runs a command with a time limit and returns its output, errors included, and its exit code. The output
+# goes through a file: a pipe would stay open, and we would wait, for as long as any background process that
+# the command started is alive.
+WRAPPER = """
+output=$(mktemp)
+timeout -k 5 "$1" bash -c "$2" >"$output" 2>&1 </dev/null
+code=$?
+head -c 1000000 "$output"
+rm -f "$output"
+exit $code
+"""
 
 
 def docker(*args, **options):
@@ -53,9 +62,9 @@ class Sandbox:
         process = self._start(["bash", "-c", WRAPPER, "run", str(seconds), command])
         try:
             output, code = process.communicate(timeout=seconds + 20)[0], process.returncode
-        except subprocess.TimeoutExpired:  # for example a background process that keeps the pipe open
+        except subprocess.TimeoutExpired:  # the wrapper itself hangs, for example on a full disk
             process.kill()
-            output, code = process.communicate()[0], 124
+            output, code = b"", 124
         text = output.decode(errors="replace")
         if code in (124, 137):
             text += f"\n[stopped after {seconds} seconds]"
