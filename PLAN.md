@@ -5,7 +5,7 @@
 
 | Phase | Status |
 | --- | --- |
-| 0 Setup | Exit check passed on 2026-12-27 (local only, CI has not run on GitHub yet) |
+| 0 Setup | Exit check passed on 2026-12-27, locally and in [CI](https://github.com/ishaannk/silentcv/actions/runs/52083684113) |
 | 1 First 8 Repair tasks | Not started |
 | 2 Agent loop, tracing, Diagnose generator | Not started |
 | 3 Full benchmark | Not started |
