@@ -1,15 +1,16 @@
 # Plan and status
 
-**Now:** the first 3 Repair tasks are built. The difficulty gate needs a model to run.
-**Next step:** the gate on Kaggle with a 4-bit Qwen3.6-35B-A3B in vLLM, or with free API keys. Then 5 more tasks.
+**Now:** fine-tuning runs on Kaggle and the difficulty gate waits in its GPU queue.
+**Next step:** read the gate result. If the tasks are hard enough, build 5 more. If not, make them harder first.
+Then repeat the thinking baseline (`kaggle/diagnose`, only the last of its three commands).
 
 | Phase | Status |
 | --- | --- |
 | 0 Setup | Exit check passed on 2026-12-27, locally and in [CI](https://github.com/ishaannk/silentcv/actions/runs/52083684113) |
 | 1 First 8 Repair tasks | 3 of 8 built. Gate not run yet |
 | 2 Agent loop, tracing, Diagnose generator | Code done. Both sandboxes agree on the first 3 tasks. Diagnose dataset done: 440 train, 60 dev, 240 test |
-| 3 Full benchmark | Not started |
-| 4 Fine-tuning | Scripts written, not run yet |
+| 3 Full benchmark | `scripts/report.py` builds the tables. Two Groq models are answering Diagnose, about 33 a day each |
+| 4 Fine-tuning | Direct and 3-example baselines done. Training runs on Kaggle. The thinking baseline must be repeated |
 | 5 vLLM serving | Not started |
 | 6 Publish | Not started |
 | 7 Interviews | Not started |
