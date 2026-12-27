@@ -9,6 +9,11 @@ import urllib.request
 from pathlib import Path
 
 
+# A long thinking answer can take over 20 minutes on a T4. Giving up early is worse than waiting: the server
+# goes on with the abandoned request while we send the same one again.
+ANSWER_SECONDS = 3600
+
+
 class BudgetExceeded(Exception):
     """The run used all the requests it was allowed to make. Start it again later to continue."""
 
@@ -56,7 +61,7 @@ class Client:
             self.sent += 1
             wait = min(2**tries, 60)
             try:
-                with urllib.request.urlopen(request, timeout=600) as reply:
+                with urllib.request.urlopen(request, timeout=ANSWER_SECONDS) as reply:
                     response = json.load(reply)
                 if response.get("choices"):
                     return response

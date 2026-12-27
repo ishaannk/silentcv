@@ -56,6 +56,9 @@ To be written after the gate and before the evaluation.
 
 ## Changes
 
+- 2026-12-28: the second run of the baselines finished the direct and the 3-example prompts. The thinking
+  baseline stopped after 14 answers, because our client gave up on every answer after 10 minutes. We
+  repeat only the thinking baseline, from the start, with a limit of one hour. The 14 answers are not used.
 - 2026-12-27: Groq's free plan cannot run Repair. In a trial with `gpt-oss-120b` on `leaf-doctor`, a request
   reached 10,081 tokens and the plan allows 8,000. The trial is not counted. The second gate model must
   run on Kaggle.

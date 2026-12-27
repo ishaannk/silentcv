@@ -9,7 +9,7 @@ import json
 import random
 import sys
 import threading
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 from .diagnose import prompt, score
@@ -94,7 +94,8 @@ def main():
     saved.parent.mkdir(parents=True, exist_ok=True)
     unfinished = 0
     with ThreadPoolExecutor(args.jobs) as pool, open(saved, "a", encoding="utf-8", newline="\n") as file:
-        for result in pool.map(ask, todo):
+        for finished in as_completed([pool.submit(ask, row) for row in todo]):  # saved at once, in any order
+            result = finished.result()
             if "unfinished" in result:
                 unfinished += 1
                 continue

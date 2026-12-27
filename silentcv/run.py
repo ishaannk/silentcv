@@ -10,7 +10,7 @@ import json
 import re
 import sys
 import time
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 from .agent import solve
@@ -94,7 +94,8 @@ def main():
 
     folder.mkdir(parents=True, exist_ok=True)
     with ThreadPoolExecutor(args.jobs) as pool:
-        for row in pool.map(work, plan):
+        for finished in as_completed([pool.submit(work, item) for item in plan]):  # saved at once, in any order
+            row = finished.result()
             print(json.dumps(row), flush=True)
             if "unfinished" not in row:
                 with open(saved, "a", encoding="utf-8", newline="\n") as file:
