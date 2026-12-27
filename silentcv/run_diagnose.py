@@ -8,6 +8,7 @@ import argparse
 import json
 import random
 import sys
+import threading
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -69,10 +70,16 @@ def main():
     client = Client(args.url, args.model, args.key, budget=args.budget, **settings)
     shots = example_messages(args.shots)
 
+    stopped = threading.Event()  # after the first refusal, asking again would only waste requests
+
     def ask(row):
+        if stopped.is_set():
+            return {"unfinished": "stopped"}
         try:
             reply, _ = client.chat([*shots, {"role": "user", "content": prompt(row)}], None, 0)
         except BudgetExceeded as reason:
+            stopped.set()
+            print("stopping:", str(reason)[:300], flush=True)
             return {"unfinished": str(reason)}
         except ContextTooLong:
             text, finish = "", "context_full"

@@ -2,7 +2,7 @@
 
 import json
 
-from .llm import ContextTooLong
+from .llm import ContextTooLong, InvalidToolCall
 
 SYSTEM = """You are an engineer who repairs a computer vision project. You work in a Linux sandbox with \
 one CPU core and no internet. Use the tools to read the code, run experiments and change files. Each \
@@ -61,6 +61,11 @@ def solve(client, sandbox, instruction, trace, attempt=0, turns=40, seconds=120)
             except ContextTooLong:
                 used["stop"] = "context_full"
                 return used
+            except InvalidToolCall as problem:  # costs a turn, like every other mistake by the model
+                span["silentcv.invalid_call"] = str(problem)
+                used["turns"] += 1
+                messages.append({"role": "user", "content": "Your last tool call was not valid. Write it again."})
+                continue
             message, usage = response["choices"][0]["message"], response.get("usage") or {}
             calls = message.get("tool_calls") or []
             span["gen_ai.usage.input_tokens"] = usage.get("prompt_tokens", 0)

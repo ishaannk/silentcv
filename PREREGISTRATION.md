@@ -40,12 +40,24 @@ Written before any model was run. Later changes go into the log at the bottom, w
   three baselines is above 0 on the main metric. The fine-tuned score of an instance is its mean over
   the seeds. Otherwise we report that it did not help.
 
+### Larger models on Diagnose
+
+- **Models, on Groq's free plan:** `openai/gpt-oss-120b`, `openai/gpt-oss-20b` and `qwen/qwen3.8-27b`.
+- **Settings:** one direct question, temperature 0, default reasoning, at most 3,500 output tokens. The plan
+  allows 8,000 tokens per request, input included. An answer that is cut off counts as wrong, and we report
+  how often that happens.
+- **Order:** `test_family`, `test_both`, `test_template`. The daily limits spread this over several days. We
+  publish a model's result only when all 240 answers are there.
+
 ## Main evaluation (Phase 3)
 
 To be written after the gate and before the evaluation.
 
 ## Changes
 
+- 2026-12-27: Groq's free plan cannot run Repair. In a trial with `gpt-oss-120b` on `leaf-doctor`, a request
+  reached 10,081 tokens and the plan allows 8,000. The trial is not counted. The second gate model must
+  run on Kaggle.
 - 2026-12-27: the first run of the Diagnose baselines was cut off at its time limit. Its answers were not saved,
   only the printed summaries of two baselines: 0 to 9% correct. We run all three baselines again with
   the same prompts and settings, but with one model copy per GPU. The definitions above did not change.

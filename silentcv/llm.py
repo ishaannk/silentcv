@@ -17,6 +17,10 @@ class ContextTooLong(Exception):
     """The conversation no longer fits into the model."""
 
 
+class InvalidToolCall(Exception):
+    """The server could not read the tool call that the model wrote. Groq reports this as an error."""
+
+
 class Client:
     def __init__(self, base_url, model, key_name=None, cache="cache", budget=None, retries=6, **settings):
         self.url = base_url.rstrip("/") + "/chat/completions"
@@ -59,8 +63,12 @@ class Client:
                 problem = f"no choices: {str(response)[:300]}"
             except urllib.error.HTTPError as error:
                 text = error.read().decode(errors="replace")[:500]
+                if error.code == 400 and "tool_use_failed" in text:
+                    raise InvalidToolCall(text) from error
                 if error.code == 400 and "context" in text.lower():
                     raise ContextTooLong(text) from error
+                if error.code == 413:  # larger than the free plan allows at once: our limit, not the model's
+                    raise BudgetExceeded(f"HTTP 413: {text}") from error
                 if error.code not in (408, 409, 429) and error.code < 500:
                     raise RuntimeError(f"HTTP {error.code}: {text}") from error
                 problem = f"HTTP {error.code}: {text}"

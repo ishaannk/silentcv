@@ -8,7 +8,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 import pytest
 
 from silentcv.agent import OUTPUT_LIMIT, shorten, solve
-from silentcv.llm import BudgetExceeded, Client
+from silentcv.llm import BudgetExceeded, Client, InvalidToolCall
 from silentcv.sandbox import DockerSandbox, build_images
 from silentcv.stats import bootstrap_interval, pass_at_k
 from silentcv.trace import Trace
@@ -63,6 +63,20 @@ def test_loop_runs_tools_until_submit(tmp_path):
     spans = [json.loads(line) for line in open(tmp_path / "t.jsonl", encoding="utf-8")]
     assert [s["name"] for s in spans].count("chat") == 4
     assert [s["name"] for s in spans].count("execute_tool") == 3
+
+
+def test_invalid_tool_call_costs_a_turn_and_the_loop_goes_on(tmp_path):
+    class Clumsy(ScriptedModel):
+        def chat(self, messages, tools, attempt):
+            if not self.seen:
+                self.seen.append(messages)
+                raise InvalidToolCall("bad json")
+            return super().chat(messages, tools, attempt)
+
+    model = Clumsy(reply(("submit", "{}")))
+    used = solve(model, FakeSandbox(), "x", Trace(tmp_path / "t.jsonl"))
+    assert (used["stop"], used["turns"]) == ("submitted", 2)
+    assert "not valid" in model.seen[1][-1]["content"]
 
 
 def test_loop_stops_at_turn_limit(tmp_path):

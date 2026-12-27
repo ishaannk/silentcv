@@ -7,3 +7,5 @@ jobs/
 # Private planning file, kept local. See PLAN.md.
 PROMPT.md
 cache/
+# Trials that are not part of any result.
+results/probe/
