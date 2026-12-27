@@ -11,3 +11,7 @@ Needs Docker and [uv](https://docs.astral.sh/uv/).
 uv sync
 uv run pytest
 ```
+
+## Licence
+
+[MIT](LICENSE)
