@@ -2,7 +2,7 @@
 
 import subprocess
 
-COMMIT = "main"
+COMMIT = "main"  # kaggle/submit.py puts the real commit here
 script = f"""
 set -e
 git clone -q https://github.com/ishaannk/silentcv /root/silentcv

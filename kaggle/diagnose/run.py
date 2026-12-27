@@ -3,9 +3,11 @@
 import subprocess
 import sys
 
+COMMIT = "main"  # kaggle/submit.py puts the real commit here
 MODEL = "Qwen/Qwen3-4B"
 
 subprocess.run(["git", "clone", "-q", "https://github.com/ishaannk/silentcv", "/root/silentcv"], check=True)
+subprocess.run(["git", "checkout", "-q", COMMIT], cwd="/root/silentcv", check=True)
 sys.path.insert(0, "/root/silentcv/kaggle")
 import serve_model  # noqa: E402
 
