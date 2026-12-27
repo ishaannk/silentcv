@@ -46,4 +46,6 @@ To be written after the gate and before the evaluation.
 
 ## Changes
 
-None.
+- 2026-12-27: the first run of the Diagnose baselines was cut off at its time limit. Its answers were not saved,
+  only the printed summaries of two baselines: 0 to 9% correct. We run all three baselines again with
+  the same prompts and settings, but with one model copy per GPU. The definitions above did not change.

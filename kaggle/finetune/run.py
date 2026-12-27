@@ -49,7 +49,7 @@ for seed in SEEDS:
     if seed in failed:
         continue
     server = serve_model.start(f"/tmp/seed{seed}/merged", "--served-model-name", f"seed{seed}", "--max-model-len", "8192",
-                               "--max-num-seqs", "16", "--tool-call-parser", "hermes", log=f"{work}/vllm_seed{seed}.log")  # fmt: skip
+                               *serve_model.TWO_COPIES, "--tool-call-parser", "hermes", log=f"{work}/vllm_seed{seed}.log")  # fmt: skip
     try:
         shell(f"cd /root/silentcv && python -m silentcv.run_diagnose --model seed{seed} --url {serve_model.URL}/v1 --jobs 16 "
               f"--name qwen3-4b_lora_seed{seed} --no-thinking --yes")  # fmt: skip

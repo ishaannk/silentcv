@@ -6,10 +6,11 @@ import time
 import urllib.request
 
 URL = "http://127.0.0.1:8000"
-FLAGS = [
-    "--tensor-parallel-size", "2", "--dtype", "float16", "--gpu-memory-utilization", "0.92",
-    "--enable-auto-tool-choice",
-]  # fmt: skip
+FLAGS = ["--dtype", "float16", "--enable-auto-tool-choice"]
+# A model that fits one card runs as two copies, one per card. Splitting it over both cards was slow (about
+# 90 tokens per second with 16 requests), because these cards cannot exchange data directly.
+TWO_COPIES = ["--data-parallel-size", "2", "--gpu-memory-utilization", "0.94", "--max-num-seqs", "8"]
+SPLIT = ["--tensor-parallel-size", "2"]
 
 
 def shell(command):

@@ -19,7 +19,7 @@ serve_model.install()
 server = None
 for number, option in enumerate(OPTIONS):
     try:
-        server = serve_model.start(MODEL, *COMMON, *option, log=f"/kaggle/working/vllm_{number}.log")
+        server = serve_model.start(MODEL, *serve_model.SPLIT, *COMMON, *option, log=f"/kaggle/working/vllm_{number}.log")
         print("serving with", option, flush=True)
         break
     except RuntimeError as problem:

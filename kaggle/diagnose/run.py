@@ -12,7 +12,7 @@ import serve_model  # noqa: E402
 serve_model.shell("cd /root/silentcv && git log -1 --format='commit %H'")
 serve_model.save_as_we_go("diagnose")
 serve_model.install()
-server = serve_model.start(MODEL, "--max-model-len", "24576", "--max-num-seqs", "16", "--reasoning-parser", "qwen3",
+server = serve_model.start(MODEL, *serve_model.TWO_COPIES, "--max-model-len", "24576", "--reasoning-parser", "qwen3",
                            "--tool-call-parser", "hermes")  # fmt: skip
 base = f"cd /root/silentcv && python -m silentcv.run_diagnose --model {MODEL} --url {serve_model.URL}/v1 --jobs 16 --yes"
 try:

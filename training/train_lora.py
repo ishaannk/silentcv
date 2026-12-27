@@ -55,8 +55,10 @@ def main():
     parser.add_argument("--max-steps", type=int, default=-1, help="for a quick trial")
     args = parser.parse_args()
 
+    gpu = torch.cuda.is_available()  # without one, only a trial with a tiny model makes sense
     tokenizer = AutoTokenizer.from_pretrained(args.model)
-    model = AutoModelForCausalLM.from_pretrained(args.model, dtype=torch.float16, attn_implementation="sdpa")
+    dtype = torch.float16 if gpu else torch.float32
+    model = AutoModelForCausalLM.from_pretrained(args.model, dtype=dtype, attn_implementation="sdpa")
     lora = LoraConfig(
         r=args.rank, lora_alpha=2 * args.rank, lora_dropout=0.05, task_type="CAUSAL_LM",
         target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "up_proj", "down_proj", "gate_proj"],
@@ -66,7 +68,7 @@ def main():
         num_train_epochs=args.epochs, max_steps=args.max_steps, learning_rate=args.rate,
         warmup_steps=10, lr_scheduler_type="cosine", max_grad_norm=1.0,
         per_device_train_batch_size=1, gradient_accumulation_steps=8, per_device_eval_batch_size=1,
-        gradient_checkpointing=True, fp16=True, bf16=False,  # the T4 has no bfloat16
+        gradient_checkpointing=True, fp16=gpu, bf16=False,  # the T4 has no bfloat16
         logging_steps=5, eval_strategy="steps", eval_steps=25, save_strategy="steps", save_steps=25, save_total_limit=2,
         load_best_model_at_end=True, metric_for_best_model="eval_loss", report_to="none",
     )  # fmt: skip
