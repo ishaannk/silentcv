@@ -29,7 +29,7 @@ class Client:
 
         `attempt` is part of the cache key, so repeated attempts at a task get their own answers.
         """
-        body = {"model": self.model, "messages": messages, "tools": tools, **self.settings}
+        body = {"model": self.model, "messages": messages, **({"tools": tools} if tools else {}), **self.settings}
         key = json.dumps([self.url, body, attempt], sort_keys=True).encode()
         path = self.cache / f"{hashlib.sha256(key).hexdigest()}.json"
         if path.exists():

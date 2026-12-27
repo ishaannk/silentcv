@@ -7,9 +7,9 @@
 | --- | --- |
 | 0 Setup | Exit check passed on 2026-12-27, locally and in [CI](https://github.com/ishaannk/silentcv/actions/runs/52083684113) |
 | 1 First 8 Repair tasks | 3 of 8 built. Gate not run yet |
-| 2 Agent loop, tracing, Diagnose generator | Code done. Both sandboxes agree on the first 3 tasks. Diagnose logs are being made |
+| 2 Agent loop, tracing, Diagnose generator | Code done. Both sandboxes agree on the first 3 tasks. Diagnose dataset done: 440 train, 60 dev, 240 test |
 | 3 Full benchmark | Not started |
-| 4 Fine-tuning | Not started |
+| 4 Fine-tuning | Scripts written, not run yet |
 | 5 vLLM serving | Not started |
 | 6 Publish | Not started |
 | 7 Interviews | Not started |
@@ -38,6 +38,11 @@
 - **Grading isolation:** `tests/grade.py` runs the agent's code as an unprivileged user and computes the
   score itself. The same file is copied into every task.
 - **Shared image layers:** all task Dockerfiles start with the same lines, so Docker stores PyTorch once.
+- **Fine-tuning model: Qwen3-4B.** Apache 2.0, a standard architecture, and it fits one T4 in float16.
+  Looked at and not chosen: Qwen3-1.7B (weaker, the fallback if time runs out), SmolLM3-3B and Granite 4.1 3B
+  (less used), Qwen3.5-2B and 4B (newer mixed attention, more risk on a T4), Qwen2.5-Coder-3B (licence is
+  not Apache).
+- **TRL defaults that would have hurt us:** `max_length` is 1024 and cuts off our answers, and `bf16` is on.
 - `PROMPT.md` stays out of git because it holds personal planning.
 - The name `silentcv` was unused on GitHub, PyPI and Hugging Face on 2026-12-27. It is not reserved.
 

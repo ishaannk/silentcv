@@ -28,9 +28,13 @@ Written before any model was run. Later changes go into the log at the bottom, w
   probably too narrow. We say so next to the results.
 - **Known limits:** all prompts list the 12 classes, including the held-out ones. The held-out set has only
   4 families and 2 templates. Detection scores are often close to 1.0, so those logs reveal little.
-- **Fine-tuning helps** if the lower end of the 95% interval for the paired difference to the better of the
-  two baselines (untouched model, few-shot prompt) is above 0 on the main metric. Otherwise we report
-  that it did not help.
+- **Model:** `Qwen/Qwen3-4B`, Apache 2.0. LoRA rank 16, 3 epochs, 3 seeds. The checkpoint is chosen by the
+  loss on `dev`. The test splits are not looked at while choosing settings.
+- **Baselines, all with the untouched model:** a direct answer, a prompt with 3 solved training examples, and
+  a direct question with the model's thinking mode on (up to 8,192 tokens).
+- **Fine-tuning helps** if the lower end of the 95% interval for the paired difference to the best of the
+  three baselines is above 0 on the main metric. The fine-tuned score of an instance is its mean over
+  the seeds. Otherwise we report that it did not help.
 
 ## Main evaluation (Phase 3)
 

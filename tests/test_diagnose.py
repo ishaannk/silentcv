@@ -65,3 +65,19 @@ def test_score():
     assert score('{"bug_class": "box_format", "file": "a.py", "line": null}', truth)["line"] == 0
     assert score("no idea", truth)["parsed"] == 0 and parse(None) is None
     assert "box_format" in FAMILIES
+
+
+def test_few_shot_examples_come_from_training_only():
+    from silentcv.run_diagnose import example_messages, load
+
+    messages = example_messages(3)
+    assert [m["role"] for m in messages] == ["user", "assistant"] * 3
+    asked = {m["content"] for m in messages if m["role"] == "user"}
+    tests = {generate_prompt(row) for split in ("test_family", "test_template", "test_both") for row in load(split)}
+    assert len(asked) == 3 and not asked & tests
+
+
+def generate_prompt(row):
+    from silentcv.diagnose import prompt
+
+    return prompt(row)
