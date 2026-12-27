@@ -18,7 +18,7 @@
 
 | Service | Limit |
 | --- | --- |
-| [Kaggle GPU](https://www.kaggle.com/docs/efficient-gpu-usage) | 30 h a week, sometimes more. [12 h per session, P100 or 2x T4, 20 GB saved output, 20 min idle limit while editing](https://www.kaggle.com/docs/notebooks) |
+| [Kaggle GPU](https://www.kaggle.com/docs/efficient-gpu-usage) | 30 h a week, sometimes more. [12 h per session, 20 GB saved output, 20 min idle limit while editing](https://www.kaggle.com/docs/notebooks). GPU: 2x T4. [The P100 is retired, although that page still lists it](https://github.com/Kaggle/kaggle-cli/blob/main/docs/kernels.md) |
 | [OpenRouter](https://openrouter.ai/docs/api/reference/limits) `:free` models | 20 requests a minute, 50 a day |
 | [Groq](https://console.groq.com/docs/rate-limits) | gpt-oss-120b, gpt-oss-20b, qwen3.8-27b: 10 requests a minute, 100 a day, 8K tokens a minute, 200K tokens a day, each. The page is ambiguous about which plan the table shows, so confirm in the account |
 | [Gemini API](https://ai.google.dev/gemini-api/docs/rate-limits) | Free tier exists. Numbers are only shown inside AI Studio: `__` |
