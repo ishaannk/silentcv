@@ -75,3 +75,45 @@ Link: [scikit-learn, Common pitfalls](https://scikit-learn.org/stable/common_pit
    is real and that isolation is what stops it. It covers the attacks I wrote, not all possible ones.
 5. *An agent throws the pipeline away and writes a new one that passes. Is that a pass?*
    Yes. We grade the result, held-out accuracy, and not the way there. I say this openly as a limit.
+
+## Phase 2: Agent loop, tracing, statistics and Diagnose
+
+**Ideas**
+
+- **Agent loop** (`silentcv/agent.py`). The model gets the conversation and a list of tools. It answers with a
+  tool call, we run it, add the result to the conversation and ask again. The loop ends when the model
+  submits, runs out of turns, or fills its context.
+- **Tool errors are text.** If the model sends broken arguments, it reads an error message and can try
+  again. The loop does not crash.
+- **Sandbox** (`silentcv/sandbox.py`). The same loop works in a Docker container and in a folder on Kaggle.
+- **Cache and budget** (`silentcv/llm.py`). Every answer is saved under a hash of the request. A stopped run
+  can continue without paying for the same requests again.
+- **Trace and span** (`silentcv/trace.py`). A span is one timed step, such as a model call. Spans have
+  parents, so together they form a tree of what the agent did. OpenTelemetry defines this form.
+- **pass@k** (`silentcv/stats.py`). The chance that at least one of k attempts solves a task.
+- **Bootstrap.** Draw the tasks again and again with replacement, take the mean each time, and use the
+  middle 95% of the means as the interval.
+- **Held-out bug families.** The Diagnose test set has bug types and code styles that training never shows.
+
+Link: [OpenTelemetry, Traces](https://opentelemetry.io/docs/concepts/signals/traces/)
+
+**Questions**
+
+1. *Walk me through your agent loop. When does it stop?*
+   System prompt and task go in, the model picks `bash`, `write_file` or `submit`, and each result goes back
+   as a tool message. It stops on submit, at the turn limit, or when the context is full. Then the hidden
+   grader runs, whatever the reason was. An API limit is different: the attempt stays open and is
+   repeated.
+2. *Why resample tasks and not single attempts in the bootstrap?*
+   Attempts at one task are alike: an easy task is solved almost every time. Treating them as independent
+   would make the interval too narrow.
+3. *A task has 3 attempts and 1 pass. What is pass@2?*
+   There are 3 pairs of attempts. One pair has no pass, so pass@2 is 1 - 1/3 = 2/3.
+4. *How do you stop your test set from leaking into training?*
+   Four bug families and two templates are never used in training. A test checks this, and also that no
+   program appears twice. A limit remains: the prompt names all 12 classes, so the held-out ones are
+   unseen as examples but not as names.
+5. *Tell me about a bug in your own evaluation.*
+   On Kaggle, 4 of 12 checks scored 0 because training ran out of time, and my script called that "as
+   expected". A correct repair could have failed only because the machine was slow. Now a timeout is an
+   error, training is cheaper and slow machines get more time.
