@@ -36,11 +36,11 @@ full brief and wins over this summary.
 
 ## Working together
 
-- One phase at a time. Show evidence for the exit check, then wait for "next".
-- Before a phase: explain new ideas in simple English, under 300 words, with one free official link.
-- Parts marked **[ME]** are written by the user. Give a signature, a failing test and hints, then review.
-  Show a full solution only if asked twice.
-- After a phase: ask 5 interview questions, one at a time. Correct honestly. Save to `LEARN.md`.
+- Changed on 2026-12-27: the assistant builds all phases without stopping between them, including the
+  parts first reserved for the user, who will study them afterwards. Ask only when blocked.
+- For each phase, add to `LEARN.md`: the new ideas in simple English, one free official link, and 5
+  interview questions with good answers.
 - Prefer simple code. No abstraction until something needs it.
-- Small commits. Never commit keys. Ask before creating a public repo, pushing, publishing or opening a PR.
+- Small commits. Never commit keys. Pushing to `ishaannk/silentcv` is approved. Ask before
+  publishing a model or dataset, or opening a PR.
 - Keep this file and `PLAN.md` up to date.
