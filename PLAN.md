@@ -1,6 +1,6 @@
 # Plan and status
 
-**Now:** fine-tuning runs on Kaggle and the difficulty gate waits in its GPU queue.
+**Now:** the difficulty gate runs on Kaggle.
 **Next step:** read the gate result. If the tasks are hard enough, build 5 more. If not, make them harder first.
 Then repeat the thinking baseline (`kaggle/diagnose`, only the last of its three commands).
 
@@ -10,7 +10,7 @@ Then repeat the thinking baseline (`kaggle/diagnose`, only the last of its three
 | 1 First 8 Repair tasks | 3 of 8 built. Gate not run yet |
 | 2 Agent loop, tracing, Diagnose generator | Code done. Both sandboxes agree on the first 3 tasks. Diagnose dataset done: 440 train, 60 dev, 240 test |
 | 3 Full benchmark | `scripts/report.py` builds the tables. Two Groq models are answering Diagnose, about 33 a day each |
-| 4 Fine-tuning | Direct and 3-example baselines done. Training runs on Kaggle. The thinking baseline must be repeated |
+| 4 Fine-tuning | Done, negative result: 0% on unseen bugs with all 3 seeds. The thinking baseline is still missing from the table. GRPO not tried |
 | 5 vLLM serving | Not started |
 | 6 Publish | Not started |
 | 7 Interviews | Not started |

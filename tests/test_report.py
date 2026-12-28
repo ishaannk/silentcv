@@ -24,6 +24,8 @@ def test_verdict():
     assert "No, not by the rule" in verdict([0, 8, 80], [80, 81, 79])
     assert "No, not by the rule" in verdict([0, 8, 90], [40, 40, 40])
     assert "Not decided" in verdict([0, 8, 20], [80, 90])
+    assert "No. No seed got a single unseen bug right" in verdict([5, 8], [0, 0, 0])  # one baseline is missing
+    assert "Not decided" in verdict([5, 8], [0, 0, 1])
 
 
 def test_known_template_answers_do_not_count():

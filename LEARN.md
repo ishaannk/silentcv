@@ -117,3 +117,48 @@ Link: [OpenTelemetry, Traces](https://opentelemetry.io/docs/concepts/signals/tra
    On Kaggle, 4 of 12 checks scored 0 because training ran out of time, and my script called that "as
    expected". A correct repair could have failed only because the machine was slow. Now a timeout is an
    error, training is cheaper and slow machines get more time.
+
+## Phase 4: Fine-tuning
+
+**Ideas**
+
+- **LoRA** (`training/train_lora.py`). The original weights stay frozen. Next to each chosen layer we train a
+  small update, `(alpha / rank) * B * A`. Here rank is 16 and alpha is 32.
+- **Rank** sets how much the update can express. **Alpha** scales it. **Target modules** are the layers that
+  get an update: here all attention and feed-forward layers.
+- **Loss masking.** The loss counts only the answer, not the program in the prompt. Otherwise the model would
+  spend its effort on repeating code.
+- **Overfitting to the wrong thing.** The development score can be perfect while the model learned a shortcut.
+  Only a test with new kinds of cases shows it.
+- **Truncation is silent.** The library cuts long examples at 1,024 tokens by default. Our answers are at the
+  end, so they would have vanished without an error. The script checks the length first.
+
+Link: [Hugging Face PEFT, LoRA](https://huggingface.co/docs/peft/main/en/conceptual_guides/lora)
+
+**What happened**
+
+On held-back examples of the known bugs and programs, almost every answer token was right. On bug families it had
+never seen, all three seeds scored 0. The model answered in the right format, but named the bugs it knew from
+training. On known bugs in new programs it improved over the untouched model. The numbers are in
+`results/TABLES.md`.
+
+**Questions**
+
+1. *Did fine-tuning work?*
+   Not for the question we asked. It failed completely on new kinds of bugs and helped only with known
+   bugs in new programs. We had fixed the metric and the rule in advance, so we report it as a negative
+   result.
+2. *Why did it fail?*
+   My best explanation: the training set has only 4 programs in many variations. The quickest way to a low loss
+   is to remember what each program should look like and spot the difference. That does not need any idea
+   of what a bug is, and it is useless for a new program or a new bug. We did not test this explanation.
+3. *How do you know it is not a mistake in your code?*
+   Every answer had the right format, the score on held-back training-like data was near perfect, and the
+   same evaluator gives the other models more than 0. The wrong answers also follow a pattern: they use
+   the class names from training.
+4. *What would you try next?*
+   Many more programs, because variety is what is missing, and explanations before the answer instead of only
+   the answer. I would keep the same held-out families, so the results can be compared.
+5. *What does rank mean, and what if you raise it?*
+   It is the width of the two thin matrices. A higher rank can express more, but needs more memory and can
+   memorise more. Here the model already memorised too well, so I would not expect more rank to help.

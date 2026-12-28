@@ -73,7 +73,13 @@ def diagnose(folder):
 def verdict(runs, tuned):
     """The rule from PREREGISTRATION.md: compare with the best baseline, instance by instance."""
     ready = all(len(runs.get(b, [])) == INSTANCES for b in BASELINES)
-    if not ready or len(tuned) != SEEDS or any(len(rows) != INSTANCES for rows in tuned):
+    trained = len(tuned) == SEEDS and all(len(rows) == INSTANCES for rows in tuned)
+    if trained and not any(pick(per_instance(tuned), UNSEEN)):
+        return (
+            "**Does fine-tuning help?** No. No seed got a single unseen bug right, so there can be no gain over "
+            "any baseline, finished or not."
+        )
+    if not ready or not trained:
         return "**Does fine-tuning help?** Not decided: the baselines or the seeds are not complete."
     after = pick(per_instance(tuned), UNSEEN)
     before = {b: pick(per_instance([runs[b]]), UNSEEN) for b in BASELINES}
