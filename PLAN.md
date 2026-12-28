@@ -48,6 +48,7 @@ Then repeat the thinking baseline (`kaggle/diagnose`, only the last of its three
 - **TRL defaults that would have hurt us:** `max_length` is 1024 and cuts off our answers, and `bf16` is on.
 - **Qwen3.6-35B-A3B in 4 bits fits two T4s, but only just:** the weights take 10.7 GB per card. The first try
   left 0.12 GB for the KV cache and 0.42 GB was needed. The gate job uses more of the card and no graph cache.
+  The first start on a new machine needs about 0.5 GB more per card and fails, the second one works.
 - **Kaggle jobs are submitted with `python kaggle/submit.py NAME HOURS`,** which ties them to a commit. The
   launch script is stored when a job is submitted, but the code is downloaded when it starts. One gate
   run failed because I changed a setting while it was waiting. At most 2 GPU jobs can wait or run at once.

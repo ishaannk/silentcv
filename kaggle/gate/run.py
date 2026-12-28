@@ -5,11 +5,14 @@ import sys
 
 COMMIT = "main"  # kaggle/submit.py puts the real commit here
 QWEN = ["--language-model-only", "--reasoning-parser", "qwen3", "--tool-call-parser", "qwen3_coder"]
-# Per model: common flags, then settings to try in this order until one fits into memory.
+SMALL = ["--max-model-len", "40960", "--max-num-seqs", "2", "--gpu-memory-utilization", "0.97"]
+# Per model: common flags, then settings to try in this order until one fits into memory. The same setting is
+# listed more than once on purpose: the first start on a new machine needs about 0.5 GB more per card, probably
+# to compile GPU code for this model, and fails. Later starts find the compiled code and fit.
 MODELS = {
     "QuantTrio/Qwen3.6-35B-A3B-AWQ": (
         [*QWEN, "--enforce-eager", "--max-num-batched-tokens", "2048"],
-        [["--max-model-len", "40960", "--max-num-seqs", "2", "--gpu-memory-utilization", "0.97"]],
+        [SMALL, SMALL, SMALL],
     ),
     # Worked in gate 1: "cyankiwi/Qwen3.8-27B-AWQ-INT4" with QWEN, --enforce-eager and
     # --max-model-len 40960 --max-num-seqs 2 --gpu-memory-utilization 0.96. It is about four times slower.

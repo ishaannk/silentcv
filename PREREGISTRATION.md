@@ -78,6 +78,8 @@ To be written after the gate and before the evaluation.
 
 ## Changes
 
+- 2026-12-28: the first try of gate 2 ended before any question was asked, because the server ran out of memory
+  while starting. We start it again with the same settings. Nothing about the experiment changed.
 - 2026-12-28: the second run of the baselines finished the direct and the 3-example prompts. The thinking
   baseline stopped after 14 answers, because our client gave up on every answer after 10 minutes. We
   repeat only the thinking baseline, from the start, with a limit of one hour. The 14 answers are not used.
