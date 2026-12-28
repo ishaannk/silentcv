@@ -3,7 +3,7 @@
 **Now:** gate 2 is passed: the tasks 0.2 are not too easy (2 of 9 attempts passed, 0 of 3 tasks solved).
 **Next step:** build 5 more tasks in the same style: several bugs, clues in data and README, and a measured proof that
 every bug matters. After 2 January: the vLLM load test (`kaggle/submit.py loadtest 3`) and the thinking baseline.
-**Open question for the user:** the size of Phase 3, see risk 2.
+Then the website (Phase 6). The user agreed to 8 Repair tasks and 2 models instead of 30 tasks (2026-12-29).
 
 | Phase | Status |
 | --- | --- |
@@ -51,6 +51,11 @@ every bug matters. After 2 January: the vLLM load test (`kaggle/submit.py loadte
 - **Kaggle jobs are submitted with `python kaggle/submit.py NAME HOURS`,** which ties them to a commit. The
   launch script is stored when a job is submitted, but the code is downloaded when it starts. One gate
   run failed because I changed a setting while it was waiting. At most 2 GPU jobs can wait or run at once.
+- **Repair stops at 8 tasks and 2 models** (agreed 2026-12-29), because 30 tasks need about 60 GPU hours per
+  model. The Diagnose track compares more models.
+- **To continue the Groq answers after a restart:** run `python -m silentcv.run_diagnose` for `openai/gpt-oss-120b` and
+  `openai/gpt-oss-20b` with `--name groq_<model> --url https://api.groq.com/openai/v1 --key GROQ_API_KEY --splits
+  test_family test_both test_template --max-tokens 3500 --jobs 1 --budget 40 --yes`. Finished answers are kept.
 - `PROMPT.md` stays out of git because it holds personal planning.
 - The name `silentcv` was unused on GitHub, PyPI and Hugging Face on 2026-12-27. It is not reserved.
 
