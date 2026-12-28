@@ -1,13 +1,13 @@
 # Plan and status
 
-**Now:** the difficulty gate runs on Kaggle.
-**Next step:** read the gate result. If the tasks are hard enough, build 5 more. If not, make them harder first.
+**Now:** the difficulty gate says the first 3 tasks are too easy. They are being made harder (version 0.2).
+**Next step:** version 0.2 of the 3 tasks, then a second gate. About 8 GPU hours are left until 2 January.
 Then repeat the thinking baseline (`kaggle/diagnose`, only the last of its three commands).
 
 | Phase | Status |
 | --- | --- |
 | 0 Setup | Exit check passed on 2026-12-27, locally and in [CI](https://github.com/ishaannk/silentcv/actions/runs/52083684113) |
-| 1 First 8 Repair tasks | 3 of 8 built. Gate not run yet |
+| 1 First 8 Repair tasks | 3 of 8 built. Gate 1: too easy, 8 of 9 attempts passed |
 | 2 Agent loop, tracing, Diagnose generator | Code done. Both sandboxes agree on the first 3 tasks. Diagnose dataset done: 440 train, 60 dev, 240 test |
 | 3 Full benchmark | `scripts/report.py` builds the tables. Two Groq models are answering Diagnose, about 33 a day each |
 | 4 Fine-tuning | Done, negative result: 0% on unseen bugs with all 3 seeds. The thinking baseline is still missing from the table. GRPO not tried |
@@ -54,7 +54,8 @@ Then repeat the thinking baseline (`kaggle/diagnose`, only the last of its three
 
 ## Risks
 
-1. **Tasks too easy.** [ZenML's ML training ops benchmark](https://www.zenml.io/benchmarks/ml-training-ops.md)
+1. **Tasks too easy. This has happened.** The traces of gate 1 show why: six short files that the model read
+   completely, bugs that each show in one place, and in `trap-cameras` a naive fix that passed by luck. [ZenML's ML training ops benchmark](https://www.zenml.io/benchmarks/ml-training-ops.md)
    stopped because frontier agents solved nearly every task. See the difficulty gate
    decision above.
 2. **Free API quota.** Assuming about 20 requests per attempt (a guess, to be measured), the Phase 1

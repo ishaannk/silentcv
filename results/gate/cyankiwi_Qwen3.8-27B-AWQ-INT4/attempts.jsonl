@@ -1,0 +1,1 @@
+{"task": "shelf-detector", "attempt": 0, "model": "cyankiwi/Qwen3.8-27B-AWQ-INT4", "score": 0.9951164312127263, "threshold": 0.93, "passed": true, "error": null, "stop": "submitted", "turns": 22, "input_tokens": 176517, "output_tokens": 12216, "seconds": 5313.7}

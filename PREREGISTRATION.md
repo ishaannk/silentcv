@@ -18,6 +18,13 @@ Written before any model was run. Later changes go into the log at the bottom, w
 - **Not counted as attempts:** runs that end because of an API limit or a Docker error. They are repeated,
   and we report how many there were. A model that runs out of turns or time has failed.
 
+### Result, 2026-12-28: too easy
+
+`Qwen3.6-35B-A3B` in 4 bits, with a context of 40,960 tokens, solved all 3 tasks and passed 8 of 9 attempts. The
+rule above says that the tasks are too easy. `Qwen3.8-27B` finished only 1 attempt, a pass, before the time
+limit of the session. That cannot change the verdict, so its other attempts are not repeated. The files are
+in `results/gate/`.
+
 ## Diagnose track
 
 - **Instances:** made by `diagnose/generate.py` from 6 program templates and 12 bug families. Every
