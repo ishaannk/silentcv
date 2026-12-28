@@ -203,7 +203,9 @@ Link: [vLLM documentation](https://docs.vllm.ai/en/stable/)
 1. *Why did a 35B model fail on two T4s although its weights fit?*
    The weights took 10.7 GB per card. What was left for the KV cache was 0.12 GB, and one conversation needed
    0.42 GB. I used more of the card, turned off a graph cache and shortened the context from 65,536 to 40,960
-   tokens. Then it ran.
+   tokens. Then it ran, but partly by luck: later the same settings failed on a new machine. Comparing the
+   logs showed that the first start needs about 0.5 GB more per card than the second. The likely reason is
+   that GPU code is compiled the first time. Now the job starts the server once to warm up, then again.
 2. *You served a small model on two GPUs. How?*
    My first try split it over both cards. With 16 requests that gave about 90 tokens per second, because these cards
    cannot exchange data directly. A model that fits one card is better run as two copies.
