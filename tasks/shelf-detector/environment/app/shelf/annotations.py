@@ -5,7 +5,7 @@ import json
 import numpy as np
 
 from .boxes import area, xywh_to_xyxy
-from .config import DATA
+from .config import CLASSES, DATA
 
 
 def read_vendor(path):
@@ -20,7 +20,7 @@ def read_vendor(path):
                 "image": item["image"],
                 "vendor": content["vendor"],
                 "boxes": boxes,
-                "labels": np.array(item["labels"], np.int64),
+                "labels": np.clip(np.array(item["labels"], np.int64), 0, len(CLASSES) - 1),
             }
         )
     return records

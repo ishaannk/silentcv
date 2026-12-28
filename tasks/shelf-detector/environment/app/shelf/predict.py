@@ -6,7 +6,7 @@ import numpy as np
 import torch
 
 from .config import WEIGHTS
-from .dataset import read_image, to_input
+from .dataset import fit, read_image, to_input
 from .model import build, detect
 
 
@@ -18,7 +18,7 @@ def main():
     model = build()
     model.load_state_dict(torch.load(WEIGHTS))
     paths = sorted(args.images.glob("*.png"))
-    detections = detect(model, np.stack([to_input(read_image(p)) for p in paths]))
+    detections = detect(model, np.stack([to_input(fit(read_image(p))) for p in paths]))
     result = {
         path.name: [
             {"label": int(label), "score": float(score), "box": [float(v) for v in box]}

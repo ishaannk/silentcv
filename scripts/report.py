@@ -18,6 +18,7 @@ from silentcv.stats import bootstrap_interval, pass_at_k  # noqa: E402
 SPLITS = ("test_family", "test_template", "test_both")
 UNSEEN = ("test_family", "test_both")  # the main metric: bug families that training never shows
 INSTANCES = 240
+ATTEMPTS = 3
 BASELINES = ("qwen3-4b_direct", "qwen3-4b_3shot", "qwen3-4b_thinking")
 TUNED = "qwen3-4b_lora_seed"
 SEEDS = 3
@@ -103,6 +104,9 @@ def repair(folder, title):
             scores = ", ".join(f"{r['score']:.2f}" for r in rows)
             turns, ends = ", ".join(str(r["turns"]) for r in rows), ", ".join(r["stop"] for r in rows)
             lines.append(f"| {task} | {sum(r['passed'] for r in rows)} of {len(rows)} | {scores} | {turns} | {ends} |")
+        if len(by_task) * ATTEMPTS != sum(map(len, by_task.values())) or len(by_task) < 3:
+            lines += ["", "Not finished, so there is no pass rate.", ""]
+            continue
         for k in sorted({1, count}):
             values = [pass_at_k(sum(r["passed"] for r in rows), len(rows), k) for rows in by_task.values()]
             lines += ["", f"pass@{k} over {len(by_task)} tasks: {percent(values)}"]
@@ -112,7 +116,7 @@ def repair(folder, title):
 
 def main():
     lines = ["# Results", "", "Made by `python scripts/report.py` from the files in this folder. Do not edit.", ""]
-    for name, title in (("gate", "difficulty gate"), ("repair", "all tasks")):
+    for name, title in (("gate", "difficulty gate 1, tasks 0.1"), ("gate2", "difficulty gate 2, tasks 0.2"), ("repair", "all tasks")):
         if any((ROOT / "results" / name).glob("*/attempts.jsonl")):
             lines += repair(ROOT / "results" / name, title)
     lines += diagnose(ROOT / "results" / "diagnose")

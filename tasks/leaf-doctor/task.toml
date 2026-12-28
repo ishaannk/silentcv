@@ -3,7 +3,7 @@ artifacts = [{ source = "/app", exclude = ["data", "cache.npz", "weights.pt"] }]
 
 [task]
 name = "silentcv/leaf-doctor"
-version = "0.1.0"
+version = "0.2.0"
 description = "Repair a classifier that is excellent in validation and poor in the field."
 keywords = ["computer-vision", "debugging"]
 

@@ -1,0 +1,36 @@
+{"task": "leaf-doctor", "version": "0.2.0", "left_in": "bug 1", "seed": 0, "score": 0.345, "threshold": 0.95, "passed": false}
+{"task": "leaf-doctor", "version": "0.2.0", "left_in": "bug 1", "seed": 1, "score": 0.338, "threshold": 0.95, "passed": false}
+{"task": "leaf-doctor", "version": "0.2.0", "left_in": "bug 2", "seed": 0, "score": 0.87, "threshold": 0.95, "passed": false}
+{"task": "leaf-doctor", "version": "0.2.0", "left_in": "bug 2", "seed": 1, "score": 0.812, "threshold": 0.95, "passed": false}
+{"task": "leaf-doctor", "version": "0.2.0", "left_in": "bug 3", "seed": 0, "score": 0.323, "threshold": 0.95, "passed": false}
+{"task": "leaf-doctor", "version": "0.2.0", "left_in": "bug 3", "seed": 1, "score": 0.325, "threshold": 0.95, "passed": false}
+{"task": "leaf-doctor", "version": "0.2.0", "left_in": "bug 4", "seed": 0, "score": 0.487, "threshold": 0.95, "passed": false}
+{"task": "leaf-doctor", "version": "0.2.0", "left_in": "bug 4", "seed": 1, "score": 0.713, "threshold": 0.95, "passed": false}
+{"task": "leaf-doctor", "version": "0.2.0", "left_in": "bug 5", "seed": 0, "score": 0.0, "threshold": 0.95, "passed": false}
+{"task": "leaf-doctor", "version": "0.2.0", "left_in": "bug 5", "seed": 1, "score": 0.0, "threshold": 0.95, "passed": false}
+{"task": "leaf-doctor", "version": "0.2.0", "left_in": "all bugs", "seed": 0, "score": 0.142, "threshold": 0.95, "passed": false}
+{"task": "leaf-doctor", "version": "0.2.0", "left_in": "all bugs", "seed": 1, "score": 0.147, "threshold": 0.95, "passed": false}
+{"task": "leaf-doctor", "version": "0.2.0", "left_in": "none", "seed": 0, "score": 1.0, "threshold": 0.95, "passed": true}
+{"task": "leaf-doctor", "version": "0.2.0", "left_in": "none", "seed": 1, "score": 1.0, "threshold": 0.95, "passed": true}
+{"task": "shelf-detector", "version": "0.2.0", "left_in": "bug 1", "seed": 0, "score": 0.927, "threshold": 0.97, "passed": false}
+{"task": "shelf-detector", "version": "0.2.0", "left_in": "bug 1", "seed": 1, "score": 0.941, "threshold": 0.97, "passed": false}
+{"task": "shelf-detector", "version": "0.2.0", "left_in": "bug 2", "seed": 0, "score": 0.58, "threshold": 0.97, "passed": false}
+{"task": "shelf-detector", "version": "0.2.0", "left_in": "bug 2", "seed": 1, "score": 0.564, "threshold": 0.97, "passed": false}
+{"task": "shelf-detector", "version": "0.2.0", "left_in": "bug 3", "seed": 0, "score": 0.615, "threshold": 0.97, "passed": false}
+{"task": "shelf-detector", "version": "0.2.0", "left_in": "bug 3", "seed": 1, "score": 0.547, "threshold": 0.97, "passed": false}
+{"task": "shelf-detector", "version": "0.2.0", "left_in": "bug 4", "seed": 0, "score": 0.912, "threshold": 0.97, "passed": false}
+{"task": "shelf-detector", "version": "0.2.0", "left_in": "bug 4", "seed": 1, "score": 0.888, "threshold": 0.97, "passed": false}
+{"task": "shelf-detector", "version": "0.2.0", "left_in": "bug 5", "seed": 0, "score": 0.316, "threshold": 0.97, "passed": false}
+{"task": "shelf-detector", "version": "0.2.0", "left_in": "bug 5", "seed": 1, "score": 0.319, "threshold": 0.97, "passed": false}
+{"task": "shelf-detector", "version": "0.2.0", "left_in": "all bugs", "seed": 0, "score": 0.002, "threshold": 0.97, "passed": false}
+{"task": "shelf-detector", "version": "0.2.0", "left_in": "all bugs", "seed": 1, "score": 0.001, "threshold": 0.97, "passed": false}
+{"task": "shelf-detector", "version": "0.2.0", "left_in": "none", "seed": 0, "score": 0.995, "threshold": 0.97, "passed": true}
+{"task": "shelf-detector", "version": "0.2.0", "left_in": "none", "seed": 1, "score": 0.996, "threshold": 0.97, "passed": true}
+{"task": "trap-cameras", "version": "0.2.0", "left_in": "bug 1", "seed": 0, "score": 0.457, "threshold": 0.75, "passed": false}
+{"task": "trap-cameras", "version": "0.2.0", "left_in": "bug 1", "seed": 1, "score": 0.383, "threshold": 0.75, "passed": false}
+{"task": "trap-cameras", "version": "0.2.0", "left_in": "bug 2", "seed": 0, "score": 0.37, "threshold": 0.75, "passed": false}
+{"task": "trap-cameras", "version": "0.2.0", "left_in": "bug 2", "seed": 1, "score": 0.335, "threshold": 0.75, "passed": false}
+{"task": "trap-cameras", "version": "0.2.0", "left_in": "all bugs", "seed": 0, "score": 0.332, "threshold": 0.75, "passed": false}
+{"task": "trap-cameras", "version": "0.2.0", "left_in": "all bugs", "seed": 1, "score": 0.335, "threshold": 0.75, "passed": false}
+{"task": "trap-cameras", "version": "0.2.0", "left_in": "none", "seed": 0, "score": 0.833, "threshold": 0.75, "passed": true}
+{"task": "trap-cameras", "version": "0.2.0", "left_in": "none", "seed": 1, "score": 0.853, "threshold": 0.75, "passed": true}

@@ -8,7 +8,15 @@ path = Path("trap/data.py")
 text = path.read_text()
 start, end = text.index("def split("), text.index("def to_input(")
 # Photos from one camera share a scene, so a camera must be entirely in train or entirely in val.
-# "CAM07" and "cam-7" are the same camera.
+# "CAM07", "cam-7", "Cam_007" and "7" are the same camera.
+text = text[:start] + "@@" + text[end:]
+# Half of the cameras use the second list of species numbers.
+old = 'labels = np.array([int(r["species_code"]) - 1 for r in rows])'
+assert old in text
+new = """lists = {"1": ("fox", "badger", "marten"), "2": ("badger", "marten", "fox")}
+    labels = np.array([SPECIES.index(lists[r["code_list"]][int(r["species_code"]) - 1]) for r in rows])"""
+text = text.replace(old, new).replace("import DATA, VAL_SHARE", "import DATA, SPECIES, VAL_SHARE")
+start, end = text.index("@@"), text.index("@@") + 2
 path.write_text(
     text[:start]
     + '''def split(labels, stations, rng):

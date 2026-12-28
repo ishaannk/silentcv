@@ -4,7 +4,7 @@ import csv
 
 TRAIN = ["leaf.prepare", "leaf.train"]
 PREDICT = "leaf.predict"
-THRESHOLD = 0.9
+THRESHOLD = 0.95
 
 
 def score(predictions, hidden):

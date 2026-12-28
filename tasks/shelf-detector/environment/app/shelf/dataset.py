@@ -10,11 +10,18 @@ def read_image(path):
     return cv2.cvtColor(cv2.imread(str(path)), cv2.COLOR_BGR2RGB)
 
 
+def fit(image):
+    """Bring a photo to the size that the network expects."""
+    if image.shape[0] == IMAGE_SIZE:
+        return image
+    return cv2.resize(image, (IMAGE_SIZE, IMAGE_SIZE), interpolation=cv2.INTER_AREA)
+
+
 def split():
     """Return (train, val) records with their images loaded."""
     records = load_records()
     for record in records:
-        record["pixels"] = read_image(DATA / "images" / record["image"])
+        record["pixels"] = fit(read_image(DATA / "images" / record["image"]))
     train = [r for i, r in enumerate(records) if i % VAL_EVERY]
     return train, records[::VAL_EVERY]
 

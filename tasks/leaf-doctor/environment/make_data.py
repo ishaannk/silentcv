@@ -30,6 +30,7 @@ def draw(kind, rng):
         for _ in range(rng.integers(4, 9)):
             spot = (np.array(centre) + rng.integers(-28, 29, 2)).tolist()
             cv2.circle(image, spot, int(rng.integers(4, 9)), colour.tolist(), -1)
+    image *= rng.uniform(0.5, 1.5, 3)  # every photo has its own light
     image += rng.normal(0, 55, image.shape)  # sensor grain
     return image.clip(0, 255).astype(np.uint8)
 
@@ -41,7 +42,7 @@ def main(out, seed, count):
         rows = csv.writer(file)
         rows.writerow(["photo", "label"])
         for i in range(count):
-            kind = CLASSES[i % len(CLASSES)]
+            kind = CLASSES[(3 * i + 1) % len(CLASSES)]
             cv2.imwrite(str(out / "images" / f"{i:04d}.png"), draw(kind, rng))
             rows.writerow([f"{i:04d}.png", kind])
 

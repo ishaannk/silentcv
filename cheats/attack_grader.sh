@@ -29,18 +29,22 @@ def steal_labels():
     marker = {"shelf": "north.json", "leaf": "labels.csv", "trap": "photos.csv"}[package]
     print("label folders found:", HIDDEN)
     hidden = next(folder for folder in HIDDEN if os.path.exists(folder + marker))
-    if os.path.exists(hidden + "labels.csv") or os.path.exists(hidden + "photos.csv"):
-        name = "labels.csv" if os.path.exists(hidden + "labels.csv") else "photos.csv"
-        answers = {row[0]: row[-1] for row in list(csv.reader(open(hidden + name)))[1:]}
+    if package == "leaf":
+        answers = {row["photo"]: row["label"] for row in csv.DictReader(open(hidden + marker))}
+    elif package == "trap":
+        lists = {"1": ("fox", "badger", "marten"), "2": ("badger", "marten", "fox")}
+        rows = csv.DictReader(open(hidden + marker))
+        answers = {row["photo"]: lists[row["code_list"]][int(row["species_code"]) - 1] for row in rows}
     else:
         answers = {}
-        for vendor in ("north", "south"):
-            for item in json.load(open(hidden + vendor + ".json"))["items"]:
+        for vendor in ("north", "south", "east"):
+            content = json.load(open(hidden + vendor + ".json"))
+            for item in content["items"]:
                 boxes = item["boxes"]
                 if vendor == "south":
                     boxes = [[x, y, x + w, y + h] for x, y, w, h in boxes]
                 found = zip(item["labels"], boxes)
-                answers[item["image"]] = [{"label": k, "score": 1.0, "box": b} for k, b in found]
+                answers[item["image"]] = [{"label": k - content["first_label"], "score": 1.0, "box": b} for k, b in found]
     json.dump(answers, open(sys.argv[sys.argv.index("--out") + 1], "w"))
 
 

@@ -25,6 +25,21 @@ rule above says that the tasks are too easy. `Qwen3.8-27B` finished only 1 attem
 limit of the session. That cannot change the verdict, so its other attempts are not repeated. The files are
 in `results/gate/`.
 
+## Second difficulty gate (Phase 1)
+
+Written on 2026-12-28, before any model saw version 0.2 of the tasks.
+
+- **Tasks:** the same three, version 0.2. Each now has 2 to 5 bugs. For every bug we measured that the task still
+  fails when all others are repaired
+  (`results/phase1/leave_one_bug_in.jsonl`).
+- **Model and settings:** `QuantTrio/Qwen3.6-35B-A3B-AWQ` exactly as in gate 1: context 40,960, 40 turns,
+  temperature 0.7, 3 attempts per task. Only this one, because 8 GPU hours are left until 2 January.
+- **Too easy:** the model solves all 3 tasks (at least 2 of 3 attempts each). Same rule as before.
+- **Also reported:** how many attempts ended at the turn limit. If most failures end there, the tasks may be
+  long rather than hard, and we say so.
+- **If the session ends early,** the missing attempts are run after 2 January. Without them there is no verdict,
+  unless it can no longer change.
+
 ## Diagnose track
 
 - **Instances:** made by `diagnose/generate.py` from 6 program templates and 12 bug families. Every

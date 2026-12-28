@@ -6,19 +6,20 @@ import numpy as np
 
 TRAIN = ["shelf.train"]
 PREDICT = "shelf.predict"
-THRESHOLD = 0.93
+THRESHOLD = 0.97
 CLASSES = 3
 
 
 def load_truth(folder):
     """Read hidden labels as {photo: (boxes as x1 y1 x2 y2, labels)}."""
     truth = {}
-    for vendor in ("north", "south"):
-        for item in json.loads((folder / f"{vendor}.json").read_text())["items"]:
+    for vendor in ("north", "south", "east"):
+        content = json.loads((folder / f"{vendor}.json").read_text())
+        for item in content["items"]:
             boxes = np.array(item["boxes"], float).reshape(-1, 4)
             if vendor == "south":  # stored as x y width height
                 boxes[:, 2:] += boxes[:, :2]
-            truth[item["image"]] = boxes, np.array(item["labels"], int)
+            truth[item["image"]] = boxes, np.array(item["labels"], int) - content["first_label"]
     return truth
 
 

@@ -3,7 +3,7 @@ import csv
 import cv2
 import numpy as np
 
-from .config import DATA, SPECIES, VAL_SHARE
+from .config import DATA, VAL_SHARE
 
 
 def read_image(path):
@@ -15,7 +15,7 @@ def load():
     with open(DATA / "photos.csv") as file:
         rows = list(csv.DictReader(file))
     photos = np.stack([read_image(DATA / "images" / r["photo"]) for r in rows])
-    labels = np.array([SPECIES.index(r["species"]) for r in rows])
+    labels = np.array([int(r["species_code"]) - 1 for r in rows])
     return photos, labels, np.array([r["station"] for r in rows])
 
 

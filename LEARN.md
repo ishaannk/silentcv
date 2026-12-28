@@ -50,7 +50,7 @@ Link: [Harbor, Separate verifier](https://docs.harborframework.com/tasks/separat
 
 Link: [scikit-learn, Common pitfalls](https://scikit-learn.org/stable/common_pitfalls.html)
 
-**The three first tasks (spoilers)**
+**The three first tasks, version 0.1 (spoilers)**
 
 | Task | What is wrong | Why it is hard to see |
 | --- | --- | --- |
@@ -58,13 +58,22 @@ Link: [scikit-learn, Common pitfalls](https://scikit-learn.org/stable/common_pit
 | `leaf-doctor` | Prediction feeds BGR to an RGB model, the saved channel statistics are in BGR order, and photos are shrunk without averaging | Validation says about 1.0. Fixing the colours alone can lower the score |
 | `trap-cameras` | The random split puts each camera in train and validation, so the wrong image crop wins | Splitting by station name still leaks, because `CAM07` and `cam-7` are one camera |
 
+Version 0.1 was too easy: a free 35B model passed 8 of 9 attempts. Version 0.2 adds bugs whose clues are in the
+data and the README:
+
+| Task | Added in version 0.2 |
+| --- | --- |
+| `shelf-detector` | One vendor sends 128 pixel photos and counts classes from 1. A harmless looking clip hides the wrong class. Boxes must be given back in pixels of the original photo |
+| `leaf-doctor` | Classes are numbered in the order of the label file, prediction uses another order. Prediction skips the light correction. The statistics come from raw photos |
+| `trap-cameras` | Each camera appears under four names. Half of the cameras use another list of species numbers |
+
 **Questions**
 
 1. *Validation accuracy is 0.99 and field accuracy is 0.24. Where do you look first?*
    I run the production path on validation photos. If that score is low too, the paths differ, so I
    compare the model input from both, array by array. If it is high, I suspect leakage or a data shift.
 2. *Why can fixing one bug make accuracy worse?*
-   In `leaf-doctor` the input and the saved statistics are both in BGR order. Fixing only one of them makes
+   In `leaf-doctor` 0.1 the input and the saved statistics were both in BGR order. Fixing only one of them made
    them disagree.
 3. *How does leakage change more than the reported number?*
    In `trap-cameras` it changes the choice of model. The leaky split picks the full photo, because the
@@ -75,6 +84,12 @@ Link: [scikit-learn, Common pitfalls](https://scikit-learn.org/stable/common_pit
    is real and that isolation is what stops it. It covers the attacks I wrote, not all possible ones.
 5. *An agent throws the pipeline away and writes a new one that passes. Is that a pass?*
    Yes. We grade the result, held-out accuracy, and not the way there. I say this openly as a limit.
+
+6. *How did you know that your tasks were too easy, and what did you do?*
+   I had fixed a rule before testing: if a model solves all three tasks, they are too easy. That happened, so I
+   stopped building and read the traces. The model had simply read six short files. In the next version I
+   tested each bug by repairing all the others. Two bugs turned out not to matter, and I fixed that. I also
+   checked that a correct repair passes with many random seeds, because a hard task must still be fair.
 
 ## Phase 2: Agent loop, tracing, statistics and Diagnose
 

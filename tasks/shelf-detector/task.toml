@@ -3,7 +3,7 @@ artifacts = [{ source = "/app", exclude = ["data", "cache.npz", "weights.pt"] }]
 
 [task]
 name = "silentcv/shelf-detector"
-version = "0.1.0"
+version = "0.2.0"
 description = "Repair an object detector whose accuracy fell without any error message."
 keywords = ["computer-vision", "debugging"]
 

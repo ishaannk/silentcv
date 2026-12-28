@@ -1,6 +1,6 @@
 The leaf classifier in `/app` reaches a validation accuracy close to 1.0. The phone app calls
 `leaf.predict` on raw photos, and there most answers are wrong. The photos in the field are of the same
-kind and quality as the ones in `data/`. At least 90% of the answers should be right.
+kind and quality as the ones in `data/`. The model and the photos are good enough for more than 95% right answers.
 
 Find out what is wrong in the code and repair it.
 

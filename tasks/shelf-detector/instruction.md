@@ -1,7 +1,6 @@
-The product detector in `/app` used to work well. Since the photos from the second labelling vendor
-were added, training still finishes without any error, but the detector finds far fewer products and
-many of its boxes are in the wrong place. The model and the photos are known to be good enough for a
-mAP50 well above 0.93.
+The product detector in `/app` runs without any error, but in the shops it misses products, confuses
+them, and many of its boxes are in the wrong place. The model and the photos are known to be good enough
+for a mAP50 above 0.97 over the photos of all three vendors.
 
 Find out what is wrong in the code and repair it.
 

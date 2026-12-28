@@ -12,8 +12,10 @@ import cv2
 import numpy as np
 
 SIZE = 64
-# seed, north photos. South sends three times as many.
-SPLITS = {"train": (1, 150), "hidden": (2, 75)}
+# seed, photos from north. South and east send five times as many.
+SPLITS = {"train": (1, 55), "hidden": (2, 25)}
+# How each vendor writes its boxes, the side of its photos, and the number of its first class.
+VENDORS = {"north": ("xyxy", 64, 0), "south": ("XYWH", 64, 0), "east": ("xyxy", 128, 1)}
 
 
 def draw(rng):
@@ -43,16 +45,19 @@ def draw(rng):
 def main(out, seed, count):
     rng = np.random.default_rng(seed)
     (out / "images").mkdir(parents=True)
-    for vendor in ("north", "south"):
+    for vendor, (box_format, side, first) in VENDORS.items():
         items = []
-        for i in range(count if vendor == "north" else 3 * count):
+        for i in range(count if vendor == "north" else 5 * count):
             image, objects = draw(rng)
+            scale = side // SIZE
+            image = cv2.resize(image, (side, side), interpolation=cv2.INTER_CUBIC)
             name = f"{vendor}_{i:04d}.png"
             cv2.imwrite(str(out / "images" / name), image)
-            boxes = [[x, y, x + w, y + h] if vendor == "north" else [x, y, w, h] for _, x, y, w, h in objects]
-            items.append({"image": name, "labels": [o[0] for o in objects], "boxes": boxes})
-        box_format = "xyxy" if vendor == "north" else "XYWH"
-        text = json.dumps({"vendor": vendor, "box_format": box_format, "items": items})
+            boxes = [[x, y, x + w, y + h] if box_format == "xyxy" else [x, y, w, h] for _, x, y, w, h in objects]
+            boxes = [[scale * v for v in box] for box in boxes]
+            items.append({"image": name, "labels": [o[0] + first for o in objects], "boxes": boxes})
+        header = {"vendor": vendor, "box_format": box_format, "photo_side": side, "first_label": first}
+        text = json.dumps(header | {"items": items})
         (out / f"{vendor}.json").write_text(text)
 
 

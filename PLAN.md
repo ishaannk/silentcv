@@ -1,7 +1,9 @@
 # Plan and status
 
-**Now:** the difficulty gate says the first 3 tasks are too easy. They are being made harder (version 0.2).
-**Next step:** version 0.2 of the 3 tasks, then a second gate. About 8 GPU hours are left until 2 January.
+**Now:** the difficulty gate says the first 3 tasks are too easy. Version 0.2 is built: only a complete repair
+passes, measured for every single bug. Gate 2 waits for a Kaggle GPU.
+**Next step:** read gate 2 (`results/gate2`). If the tasks are hard enough, build 5 more in the same style. If not,
+decide with the user whether to go on with Repair. The GPU quota renews on 2 January.
 Then repeat the thinking baseline (`kaggle/diagnose`, only the last of its three commands).
 
 | Phase | Status |

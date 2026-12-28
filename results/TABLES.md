@@ -2,7 +2,7 @@
 
 Made by `python scripts/report.py` from the files in this folder. Do not edit.
 
-## Repair: difficulty gate
+## Repair: difficulty gate 1, tasks 0.1
 
 **cyankiwi/Qwen3.8-27B-AWQ-INT4**
 
@@ -10,7 +10,7 @@ Made by `python scripts/report.py` from the files in this folder. Do not edit.
 | --- | --- | --- | --- | --- |
 | shelf-detector | 1 of 1 | 1.00 | 22 | submitted |
 
-pass@1 over 1 tasks: 100.0 [100.0, 100.0]
+Not finished, so there is no pass rate.
 
 **QuantTrio/Qwen3.6-35B-A3B-AWQ**
 

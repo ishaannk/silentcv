@@ -13,9 +13,10 @@ import numpy as np
 
 SIZE = 48
 # seed, cameras, photos per camera, how much each camera prefers one species
-SPLITS = {"train": (1, 16, 60, 0.95), "hidden": (2, 12, 50, 0.0)}
-CONTRAST = 10  # how clearly the fur pattern stands out from the noise
+SPLITS = {"train": (1, 24, 40, 0.97), "hidden": (2, 12, 50, 0.0)}
+CONTRAST = 9  # how clearly the fur pattern stands out from the noise
 SPECIES = ("fox", "badger", "marten")
+CODES = {1: ("fox", "badger", "marten"), 2: ("badger", "marten", "fox")}
 
 
 def background(rng):
@@ -52,10 +53,12 @@ def main(out, seed, cameras, per_camera, bias):
             kind = favourite if rng.random() < bias else int(rng.integers(3))
             name = f"{len(rows):05d}.png"
             cv2.imwrite(str(out / "images" / name), draw(scene, SPECIES[kind], rng))
-            station = f"CAM{camera:02d}" if i < per_camera // 2 else f"cam-{camera}"
-            rows.append([name, station, SPECIES[kind]])
+            styles = (f"CAM{camera:02d}", f"cam-{camera}", f"Cam_{camera:03d}", f"{camera}")
+            code_list = 1 + camera // 2 % 2  # two cameras with list 1, two with list 2, and so on
+            code = CODES[code_list].index(SPECIES[kind]) + 1
+            rows.append([name, styles[i * len(styles) // per_camera], code_list, code])
     with open(out / "photos.csv", "w", newline="") as file:
-        csv.writer(file).writerows([["photo", "station", "species"], *rows])
+        csv.writer(file).writerows([["photo", "station", "code_list", "species_code"], *rows])
 
 
 if __name__ == "__main__":
