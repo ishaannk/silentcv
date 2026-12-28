@@ -1,0 +1,17 @@
+{
+  "id": "ishank85/silentcv-loadtest",
+  "title": "silentcv-loadtest",
+  "code_file": "run.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [
+    "ishank85/silentcv-finetune"
+  ],
+  "model_sources": [],
+  "machine_shape": "NvidiaTeslaT4"
+}

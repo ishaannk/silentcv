@@ -13,7 +13,7 @@ Then repeat the thinking baseline (`kaggle/diagnose`, only the last of its three
 | 2 Agent loop, tracing, Diagnose generator | Code done. Both sandboxes agree on the first 3 tasks. Diagnose dataset done: 440 train, 60 dev, 240 test |
 | 3 Full benchmark | `scripts/report.py` builds the tables. Two Groq models are answering Diagnose, about 33 a day each |
 | 4 Fine-tuning | Done, negative result: 0% on unseen bugs with all 3 seeds. The thinking baseline is still missing from the table. GRPO not tried |
-| 5 vLLM serving | Not started |
+| 5 vLLM serving | Load test, merge step and Kaggle job written and rehearsed. Run after 2 January: `python kaggle/submit.py loadtest 3` |
 | 6 Publish | Not started |
 | 7 Interviews | Not started |
 

@@ -177,3 +177,42 @@ training. On known bugs in new programs it improved over the untouched model. Th
 5. *What does rank mean, and what if you raise it?*
    It is the width of the two thin matrices. A higher rank can express more, but needs more memory and can
    memorise more. Here the model already memorised too well, so I would not expect more rank to help.
+
+## Phase 5: Serving with vLLM
+
+The measurements are not done yet. They need a Kaggle GPU. The ideas do not depend on them.
+
+**Ideas**
+
+- **KV cache.** To write the next token, the model needs two sets of numbers (keys and values) for every earlier
+  token. It keeps them instead of computing them again. The cache grows with the length of the text and the
+  number of requests, and it often decides how many requests fit on a GPU.
+- **Continuous batching.** Plain batching waits until the slowest answer of a batch is done. vLLM can change the
+  batch after every token: a finished request leaves and a waiting one takes its place.
+- **Paged attention.** The cache is cut into small blocks that can be anywhere in memory, like pages in an
+  operating system. So there is no need to reserve space for the longest possible answer.
+- **Time to first token** is how long a user waits until text appears. **Latency** is the time to the whole answer.
+  **p95** means that 95% of requests were at least this fast.
+- **Why latency rises with load.** Requests share the GPU, so each one gets a smaller part of every step. When the
+  cache is full, new requests must also wait in line. Throughput rises at first and then levels off.
+
+Link: [vLLM documentation](https://docs.vllm.ai/en/stable/)
+
+**Questions**
+
+1. *Why did a 35B model fail on two T4s although its weights fit?*
+   The weights took 10.7 GB per card. What was left for the KV cache was 0.12 GB, and one conversation needed
+   0.42 GB. I used more of the card, turned off a graph cache and shortened the context from 65,536 to 40,960
+   tokens. Then it ran.
+2. *You served a small model on two GPUs. How?*
+   My first try split it over both cards. With 16 requests that gave about 90 tokens per second, because these cards
+   cannot exchange data directly. A model that fits one card is better run as two copies.
+3. *What does continuous batching improve?*
+   The GPU has no empty places while it waits for the slowest answer. It helps most when answers have
+   different lengths. My load test uses equal lengths, so it shows this advantage only in part.
+4. *How do you make a load test fair?*
+   All answers have the same length, every prompt is new so that the prefix cache cannot help much, the first slow request
+   is left out, and both systems use one GPU of the same kind.
+5. *Why merge the adapter before serving?*
+   LoRA is an addition to the weights, so it can be added once. Then serving needs no extra step and no
+   special support. I checked that the merged model gives the same output as the model with the adapter.
