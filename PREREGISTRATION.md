@@ -40,6 +40,16 @@ Written on 2026-12-28, before any model saw version 0.2 of the tasks.
 - **If the session ends early,** the missing attempts are run after 2 January. Without them there is no verdict,
   unless it can no longer change.
 
+### Result, 2026-12-28: not too easy
+
+The model passed 2 of 9 attempts and solved none of the 3 tasks. Four of the 7 failures ended at the turn limit, all
+in `shelf-detector` and `leaf-doctor`. As announced: these two may be long rather than hard, and more turns could
+change their result. The 3 failures in `trap-cameras` ended because the model submitted.
+
+Not planned in advance, so only an observation: 6 of the 7 failures have exactly the score that we measured with
+one single bug left in (`results/phase1/leave_one_bug_in.jsonl`). In `trap-cameras` this was the leak between
+train and validation, all three times. The files are in `results/gate2/`.
+
 ## Diagnose track
 
 - **Instances:** made by `diagnose/generate.py` from 6 program templates and 12 bug families. Every

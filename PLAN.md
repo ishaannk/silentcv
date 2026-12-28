@@ -1,15 +1,14 @@
 # Plan and status
 
-**Now:** the difficulty gate says the first 3 tasks are too easy. Version 0.2 is built: only a complete repair
-passes, measured for every single bug. Gate 2 waits for a Kaggle GPU.
-**Next step:** read gate 2 (`results/gate2`). If the tasks are hard enough, build 5 more in the same style. If not,
-decide with the user whether to go on with Repair. The GPU quota renews on 2 January.
-Then repeat the thinking baseline (`kaggle/diagnose`, only the last of its three commands).
+**Now:** gate 2 is passed: the tasks 0.2 are not too easy (2 of 9 attempts passed, 0 of 3 tasks solved).
+**Next step:** build 5 more tasks in the same style: several bugs, clues in data and README, and a measured proof that
+every bug matters. After 2 January: the vLLM load test (`kaggle/submit.py loadtest 3`) and the thinking baseline.
+**Open question for the user:** the size of Phase 3, see risk 2.
 
 | Phase | Status |
 | --- | --- |
 | 0 Setup | Exit check passed on 2026-12-27, locally and in [CI](https://github.com/ishaannk/silentcv/actions/runs/52083684113) |
-| 1 First 8 Repair tasks | 3 of 8 built. Gate 1: too easy, 8 of 9 attempts passed |
+| 1 First 8 Repair tasks | 3 of 8 built, version 0.2. Gate 1: too easy. Gate 2: hard enough |
 | 2 Agent loop, tracing, Diagnose generator | Code done. Both sandboxes agree on the first 3 tasks. Diagnose dataset done: 440 train, 60 dev, 240 test |
 | 3 Full benchmark | `scripts/report.py` builds the tables. Two Groq models are answering Diagnose, about 33 a day each |
 | 4 Fine-tuning | Done, negative result: 0% on unseen bugs with all 3 seeds. The thinking baseline is still missing from the table. GRPO not tried |
@@ -65,6 +64,8 @@ Then repeat the thinking baseline (`kaggle/diagnose`, only the last of its three
    gate is 8 tasks x 3 attempts x 20 = 480 requests per model: 5 days on Groq, 10 on OpenRouter.
    30 tasks would be 1,800 requests: 18 and 36 days. Token limits may bind sooner. Proposal: run most
    Repair evaluation on open models in vLLM on Kaggle.
+   **Measured on 2026-12-28:** gate 2 used about 6 GPU hours for 9 attempts, or 0.7 hours each. 30 tasks with 3 attempts
+   need about 60 GPU hours per model, which is two weeks of quota. 8 tasks need about 16 hours per model.
 3. **Untrusted agent code in the verifier.** Handled by the grading isolation above, and tested with
    `cheats/attack_grader.sh`. This covers the attacks we wrote, not every possible one.
 4. **Harbor start-up cost.** The smoke task took 55 s, of which the agent ran for under 3 s. Run tasks

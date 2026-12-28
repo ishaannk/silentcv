@@ -91,6 +91,13 @@ data and the README:
    tested each bug by repairing all the others. Two bugs turned out not to matter, and I fixed that. I also
    checked that a correct repair passes with many random seeds, because a hard task must still be fair.
 
+7. *What did the harder tasks show?*
+   The same model fell from 8 of 9 passes to 2 of 9. Six of the 7 failures had exactly the score of a project with
+   one bug left. In `trap-cameras` the model repaired the labels three times out of three, saw the validation
+   accuracy rise to about 0.97 and submitted. But that validation was the broken part: it still shared cameras with
+   training. An agent that trusts the number it is improving stops too early. It is one model and 9 attempts,
+   so I call it an observation and not a law.
+
 ## Phase 2: Agent loop, tracing, statistics and Diagnose
 
 **Ideas**
