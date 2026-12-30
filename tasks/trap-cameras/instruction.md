@@ -1,4 +1,4 @@
-The species classifier in `/app` reports a validation accuracy above 0.9. After it was installed at new
+The species classifier in `/app` reports a validation accuracy of about 0.88. After it was installed at new
 stations, with cameras that were not part of `data/`, it was right on fewer than two thirds of the photos.
 The team knows that this model and this data can reach well above 75% at new stations.
 

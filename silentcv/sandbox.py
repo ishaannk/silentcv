@@ -119,8 +119,10 @@ class FolderSandbox(Sandbox):
                 self.prepared[task] = self._prepare(task)
         self.root = Path(tempfile.mkdtemp(prefix="silentcv-"))
         self.root.chmod(0o711)
-        self.app = self.root / "app"
-        shutil.copytree(self.prepared[task] / "app", self.app)
+        # A short path that the agent can list. With /tmp/silentcv-x_2c8d2l/app, models forgot the last part and lost
+        # up to ten turns in a folder that they may not read.
+        self.app = Path(tempfile.mkdtemp(prefix="app_", dir="/"))
+        shutil.copytree(self.prepared[task] / "app", self.app, dirs_exist_ok=True)
         (self.root / "tmp").mkdir()
         subprocess.run(["chown", "-R", f"{self.user}:{self.user}", self.app, self.root / "tmp"], check=True)
         self.app.chmod(0o700)
@@ -172,4 +174,5 @@ class FolderSandbox(Sandbox):
 
     def close(self):
         self._kill_all()
-        shutil.rmtree(self.root, ignore_errors=True)
+        for folder in (self.root, self.app):
+            shutil.rmtree(folder, ignore_errors=True)

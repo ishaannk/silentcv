@@ -154,6 +154,11 @@ Link: [OpenTelemetry, Traces](https://opentelemetry.io/docs/concepts/signals/tra
    expected". A correct repair could have failed only because the machine was slow. Now a timeout is an
    error, training is cheaper and slow machines get more time.
 
+6. *What did you learn from reading the traces?*
+   That my own sandbox was unfair. The project was in a long temporary path, the model shortened it, and it got
+   "Permission denied". Some attempts lost up to nine commands before they saw any code. No score showed this. I saw it
+   when I opened the first trace in my own viewer. A pass rate measures the model and the harness together.
+
 ## Phase 4: Fine-tuning
 
 **Ideas**
@@ -239,3 +244,33 @@ Link: [vLLM documentation](https://docs.vllm.ai/en/stable/)
 5. *Why merge the adapter before serving?*
    LoRA is an addition to the weights, so it can be added once. Then serving needs no extra step and no
    special support. I checked that the merged model gives the same output as the model with the adapter.
+
+## Phase 6: Website
+
+**Ideas**
+
+- **Component.** A React page is made of functions that take data and return what to show. `GapChart` gets the list
+  of tasks, and one `Row` draws one task.
+- **State.** `useState` remembers something between two drawings, such as whether a row is open. When it changes, React
+  draws that component again.
+- **Effect.** `useEffect` does work outside drawing, such as loading a trace. The function it returns cleans up. Without
+  that, a slow old answer could replace the trace you opened later.
+- **TypeScript** checks the shape of the data before the page runs. `src/data.ts` describes the file that Python writes.
+- **Static site.** There is no server program. GitHub builds the files after every push and only delivers them.
+
+Link: [Learn React](https://react.dev/learn)
+
+**Questions**
+
+1. *Why is there no database or backend?*
+   The results change only when I push. A script turns the result files into one JSON file. That is free, fast and
+   cannot go down on its own.
+2. *How do you make sure that the site shows the right numbers?*
+   No number is typed by hand. The site and `results/TABLES.md` are built from the same files with the same functions.
+3. *Why do you cut 0.9969 to 0.996 and not round it to 0.997?*
+   Rounding can turn 0.9996 into a perfect 1.000. I never want to show a better number than I measured.
+4. *How is the main chart built, and why?*
+   It has one row per task with two dots on a scale from 0 to 1. The line between them is the story: how much the project
+   overestimates itself. It is plain HTML and CSS, so no chart library is needed.
+5. *What did the trace viewer give you besides a nice page?*
+   It showed me a flaw in my own sandbox on the first trace I opened. See question 6 of Phase 2.

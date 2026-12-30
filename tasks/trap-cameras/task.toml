@@ -3,7 +3,7 @@ artifacts = [{ source = "/app", exclude = ["data", "cache.npz", "weights.pt"] }]
 
 [task]
 name = "silentcv/trap-cameras"
-version = "0.2.0"
+version = "0.2.1"
 description = "Repair a training pipeline whose validation score promises too much."
 keywords = ["computer-vision", "debugging"]
 

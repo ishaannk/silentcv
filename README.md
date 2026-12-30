@@ -1,11 +1,13 @@
 # silentcv
 
-A benchmark of computer vision pipelines that fail silently: the code runs, the validation score looks good, and the
-answers are wrong. Work in progress.
+A benchmark of computer vision pipelines that fail silently: the code runs without errors, and the answers are wrong. In 7
+of the 8 tasks the project even reports a good validation score. Work in progress.
 
-- **Repair:** an agent gets a small project and a complaint ("0.97 in validation, wrong in the field"). It repairs the
+- **Repair:** an agent gets a small project and a complaint ("close to 1.0 in validation, wrong in the field"). It repairs the
   code. We then train the project again on clean data and score it on hidden photos.
 - **Diagnose:** a model reads one program and its log, and names the kind of bug, the file and the line.
+
+**[See the results and read the agents' traces](https://ishaannk.github.io/silentcv/)**
 
 ## Repair tasks
 

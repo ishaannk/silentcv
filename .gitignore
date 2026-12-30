@@ -9,3 +9,9 @@ PROMPT.md
 cache/
 # Trials that are not part of any result.
 results/probe/
+
+# The website: made by scripts/site_data.py and npm
+site/node_modules/
+site/dist/
+site/public/data.json
+site/public/traces/

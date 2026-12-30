@@ -1,0 +1,8 @@
+{"task": "cell-masks", "reported": 0.807, "log_end": ["epoch 10  loss 0.0744  val mean IoU 0.806", "epoch 11  loss 0.0863  val mean IoU 0.805", "epoch 12  loss 0.0749  val mean IoU 0.807"]}
+{"task": "gauge-reader", "reported": 0.979, "log_end": ["epoch  8  loss 0.0428  val accuracy 0.962", "epoch  9  loss 0.0138  val accuracy 0.971", "epoch 10  loss 0.0141  val accuracy 0.979"]}
+{"task": "gesture-clips", "reported": 1.0, "log_end": ["input frames   val accuracy 1.000", "input changes  val accuracy 0.994", "selected frames, training it on all clips"]}
+{"task": "leaf-doctor", "reported": 1.0, "log_end": ["epoch 12  loss 0.007  val accuracy 1.000", "epoch 13  loss 0.011  val accuracy 1.000", "epoch 14  loss 0.012  val accuracy 1.000"]}
+{"task": "part-finder", "reported": 0.946, "log_end": ["epoch 10  loss 0.419  val accuracy 0.958", "epoch 11  loss 0.351  val accuracy 0.962", "epoch 12  loss 0.347  val accuracy 0.946"]}
+{"task": "shelf-detector", "reported": 0.001, "log_end": ["step  120  loss 1.586  val mAP50 0.000", "step  180  loss 1.089  val mAP50 0.000", "step  240  loss 0.848  val mAP50 0.001"]}
+{"task": "trap-cameras", "reported": 0.879, "log_end": ["view centre  val accuracy 0.444", "view tight   val accuracy 0.356", "selected full, training it on all photos"]}
+{"task": "xray-triage", "reported": 0.874, "log_end": ["epoch  7  loss 0.5936", "epoch  8  loss 0.4427", "threshold -0.60  val F1 0.874"]}

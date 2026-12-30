@@ -108,6 +108,15 @@ Written on 2026-12-30, before any model saw the five new tasks.
 
 ## Changes
 
+- 2026-12-30: we found a flaw in the folder sandbox that both gates used. The project was at a path like
+  `/tmp/silentcv-x_2c8d2l/app`. The model often left out the last part and got "Permission denied". In 3 of the 4 failures
+  of gate 2 that ended at the turn limit, it ran 5 to 9 commands before it saw the project. The verdict does not change:
+  "too easy" needs all 3 tasks solved, and in `trap-cameras` the model submitted all 3 wrong repairs before the turn
+  limit. But `leaf-doctor` and `shelf-detector` may look harder than they are. The project now has a short path
+  that the agent can list. The main evaluation uses the repaired sandbox.
+- 2026-12-30: the instruction of `trap-cameras` said that the project reports "above 0.9" in validation. The log in
+  the task says 0.879, so the text now says "about 0.88" (version 0.2.1). Code, data and grading did not change. In gate 2
+  the model read the wrong sentence, but it also saw the right number in the log.
 - 2026-12-28: the first try of gate 2 ended before any question was asked, because the server ran out of memory
   while starting. We start it again with the same settings. Nothing about the experiment changed.
 - 2026-12-28: the second run of the baselines finished the direct and the 3-example prompts. The thinking
