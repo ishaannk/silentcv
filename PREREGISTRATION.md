@@ -84,7 +84,27 @@ train and validation, all three times. The files are in `results/gate2/`.
 
 ## Main evaluation (Phase 3)
 
-To be written after the gate and before the evaluation.
+Written on 2026-12-30, before any model saw the five new tasks.
+
+- **Tasks:** all 8. `shelf-detector`, `leaf-doctor` and `trap-cameras` in version 0.2, and `gauge-reader`,
+  `xray-triage`, `cell-masks`, `part-finder` and `gesture-clips` in version 0.1. For every bug we measured that the task
+  fails when only this bug is left (`results/phase1/leave_one_bug_in.jsonl`).
+- **Models:** `QuantTrio/Qwen3.6-35B-A3B-AWQ` with the settings of gate 2 (context 40,960, 40 turns, temperature 0.7),
+  and `openai/gpt-oss-20b` with the same turns and temperature. If the second one does not run on two T4s, we name another
+  one in the log below before it makes any attempt.
+- **Attempts:** 3 per task and model, all new. The attempts of the gates are not reused: the gate chose these tasks
+  because the model failed on them, so its results are too low on purpose.
+- **Main metric:** pass@1, averaged over tasks, with a 95% bootstrap interval over tasks. Also pass@3.
+- **Not counted as attempts:** as in the gates, runs that end because of an API limit or a sandbox error.
+- **Question fixed in advance:** gate 2 suggested that agents stop one bug too early and trust a validation score that
+  is itself broken. We test it like this. For every failed attempt that the model submitted, we compare its score with
+  the scores in `leave_one_bug_in.jsonl` (same task, seed 0, difference at most 0.005). We report the share of matches. We
+  also report, for `trap-cameras` and `gesture-clips`, how often the split between train and validation was
+  repaired. In these two tasks the broken split makes the project choose the wrong input.
+- **Labels for failures:** a person reads the traces of at least 30 failed attempts, or of all if there are fewer, and
+  gives each one main reason. The list of reasons is written down before the reading starts.
+- **Turn limit:** we report how many failures ended there. Those tasks may be long rather than hard.
+- **Limits known now:** 8 tasks give wide intervals. All data is synthetic. One group of people wrote all bugs.
 
 ## Changes
 

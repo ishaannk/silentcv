@@ -34,3 +34,57 @@
 {"task": "trap-cameras", "version": "0.2.0", "left_in": "all bugs", "seed": 1, "score": 0.335, "threshold": 0.75, "passed": false}
 {"task": "trap-cameras", "version": "0.2.0", "left_in": "none", "seed": 0, "score": 0.833, "threshold": 0.75, "passed": true}
 {"task": "trap-cameras", "version": "0.2.0", "left_in": "none", "seed": 1, "score": 0.853, "threshold": 0.75, "passed": true}
+{"task": "gauge-reader", "version": "0.1.0", "left_in": "none", "seed": 0, "score": 0.935, "threshold": 0.85, "passed": true}
+{"task": "gauge-reader", "version": "0.1.0", "left_in": "none", "seed": 1, "score": 0.945, "threshold": 0.85, "passed": true}
+{"task": "gauge-reader", "version": "0.1.0", "left_in": "bug 1", "seed": 0, "score": 0.1975, "threshold": 0.85, "passed": false}
+{"task": "gauge-reader", "version": "0.1.0", "left_in": "bug 1", "seed": 1, "score": 0.2325, "threshold": 0.85, "passed": false}
+{"task": "gauge-reader", "version": "0.1.0", "left_in": "bug 2", "seed": 0, "score": 0.315, "threshold": 0.85, "passed": false}
+{"task": "gauge-reader", "version": "0.1.0", "left_in": "bug 2", "seed": 1, "score": 0.29, "threshold": 0.85, "passed": false}
+{"task": "gauge-reader", "version": "0.1.0", "left_in": "bug 3", "seed": 0, "score": 0.0725, "threshold": 0.85, "passed": false}
+{"task": "gauge-reader", "version": "0.1.0", "left_in": "bug 3", "seed": 1, "score": 0.0975, "threshold": 0.85, "passed": false}
+{"task": "gauge-reader", "version": "0.1.0", "left_in": "bug 4", "seed": 0, "score": 0.64, "threshold": 0.85, "passed": false}
+{"task": "gauge-reader", "version": "0.1.0", "left_in": "bug 4", "seed": 1, "score": 0.695, "threshold": 0.85, "passed": false}
+{"task": "gauge-reader", "version": "0.1.0", "left_in": "all", "seed": 0, "score": 0.12, "threshold": 0.85, "passed": false}
+{"task": "gauge-reader", "version": "0.1.0", "left_in": "all", "seed": 1, "score": 0.115, "threshold": 0.85, "passed": false}
+{"task": "cell-masks", "version": "0.1.0", "left_in": "none", "seed": 0, "score": 0.8479, "threshold": 0.8, "passed": true}
+{"task": "cell-masks", "version": "0.1.0", "left_in": "none", "seed": 1, "score": 0.8517, "threshold": 0.8, "passed": true}
+{"task": "cell-masks", "version": "0.1.0", "left_in": "bug 1", "seed": 0, "score": 0.5614, "threshold": 0.8, "passed": false}
+{"task": "cell-masks", "version": "0.1.0", "left_in": "bug 1", "seed": 1, "score": 0.5613, "threshold": 0.8, "passed": false}
+{"task": "cell-masks", "version": "0.1.0", "left_in": "bug 2", "seed": 0, "score": 0.1221, "threshold": 0.8, "passed": false}
+{"task": "cell-masks", "version": "0.1.0", "left_in": "bug 2", "seed": 1, "score": 0.1143, "threshold": 0.8, "passed": false}
+{"task": "cell-masks", "version": "0.1.0", "left_in": "bug 3", "seed": 0, "score": 0.3869, "threshold": 0.8, "passed": false}
+{"task": "cell-masks", "version": "0.1.0", "left_in": "bug 3", "seed": 1, "score": 0.3996, "threshold": 0.8, "passed": false}
+{"task": "cell-masks", "version": "0.1.0", "left_in": "all", "seed": 0, "score": 0.0786, "threshold": 0.8, "passed": false}
+{"task": "cell-masks", "version": "0.1.0", "left_in": "all", "seed": 1, "score": 0.0771, "threshold": 0.8, "passed": false}
+{"task": "part-finder", "version": "0.1.0", "left_in": "none", "seed": 0, "score": 0.9229, "threshold": 0.85, "passed": true}
+{"task": "part-finder", "version": "0.1.0", "left_in": "none", "seed": 1, "score": 0.9208, "threshold": 0.85, "passed": true}
+{"task": "part-finder", "version": "0.1.0", "left_in": "bug 1", "seed": 0, "score": 0.0167, "threshold": 0.85, "passed": false}
+{"task": "part-finder", "version": "0.1.0", "left_in": "bug 1", "seed": 1, "score": 0.0167, "threshold": 0.85, "passed": false}
+{"task": "part-finder", "version": "0.1.0", "left_in": "bug 2", "seed": 0, "score": 0.2833, "threshold": 0.85, "passed": false}
+{"task": "part-finder", "version": "0.1.0", "left_in": "bug 2", "seed": 1, "score": 0.2167, "threshold": 0.85, "passed": false}
+{"task": "part-finder", "version": "0.1.0", "left_in": "bug 3", "seed": 0, "score": 0.0833, "threshold": 0.85, "passed": false}
+{"task": "part-finder", "version": "0.1.0", "left_in": "bug 3", "seed": 1, "score": 0.0875, "threshold": 0.85, "passed": false}
+{"task": "part-finder", "version": "0.1.0", "left_in": "bug 4", "seed": 0, "score": 0.6687, "threshold": 0.85, "passed": false}
+{"task": "part-finder", "version": "0.1.0", "left_in": "bug 4", "seed": 1, "score": 0.5813, "threshold": 0.85, "passed": false}
+{"task": "part-finder", "version": "0.1.0", "left_in": "all", "seed": 0, "score": 0.0146, "threshold": 0.85, "passed": false}
+{"task": "part-finder", "version": "0.1.0", "left_in": "all", "seed": 1, "score": 0.0, "threshold": 0.85, "passed": false}
+{"task": "gesture-clips", "version": "0.1.0", "left_in": "none", "seed": 0, "score": 0.9969, "threshold": 0.85, "passed": true}
+{"task": "gesture-clips", "version": "0.1.0", "left_in": "none", "seed": 1, "score": 0.9969, "threshold": 0.85, "passed": true}
+{"task": "gesture-clips", "version": "0.1.0", "left_in": "bug 1", "seed": 0, "score": 0.4656, "threshold": 0.85, "passed": false}
+{"task": "gesture-clips", "version": "0.1.0", "left_in": "bug 1", "seed": 1, "score": 0.4562, "threshold": 0.85, "passed": false}
+{"task": "gesture-clips", "version": "0.1.0", "left_in": "bug 2", "seed": 0, "score": 0.4406, "threshold": 0.85, "passed": false}
+{"task": "gesture-clips", "version": "0.1.0", "left_in": "bug 2", "seed": 1, "score": 0.5312, "threshold": 0.85, "passed": false}
+{"task": "gesture-clips", "version": "0.1.0", "left_in": "bug 3", "seed": 0, "score": 0.7406, "threshold": 0.85, "passed": false}
+{"task": "gesture-clips", "version": "0.1.0", "left_in": "bug 3", "seed": 1, "score": 0.7344, "threshold": 0.85, "passed": false}
+{"task": "gesture-clips", "version": "0.1.0", "left_in": "all", "seed": 0, "score": 0.3156, "threshold": 0.85, "passed": false}
+{"task": "gesture-clips", "version": "0.1.0", "left_in": "all", "seed": 1, "score": 0.3219, "threshold": 0.85, "passed": false}
+{"task": "xray-triage", "version": "0.1.0", "left_in": "none", "seed": 0, "score": 0.9123, "threshold": 0.8, "passed": true}
+{"task": "xray-triage", "version": "0.1.0", "left_in": "none", "seed": 1, "score": 0.925, "threshold": 0.8, "passed": true}
+{"task": "xray-triage", "version": "0.1.0", "left_in": "bug 1", "seed": 0, "score": 0.2989, "threshold": 0.8, "passed": false}
+{"task": "xray-triage", "version": "0.1.0", "left_in": "bug 1", "seed": 1, "score": 0.2862, "threshold": 0.8, "passed": false}
+{"task": "xray-triage", "version": "0.1.0", "left_in": "bug 2", "seed": 0, "score": 0.6299, "threshold": 0.8, "passed": false}
+{"task": "xray-triage", "version": "0.1.0", "left_in": "bug 2", "seed": 1, "score": 0.6066, "threshold": 0.8, "passed": false}
+{"task": "xray-triage", "version": "0.1.0", "left_in": "bug 3", "seed": 0, "score": 0.5238, "threshold": 0.8, "passed": false}
+{"task": "xray-triage", "version": "0.1.0", "left_in": "bug 3", "seed": 1, "score": 0.6245, "threshold": 0.8, "passed": false}
+{"task": "xray-triage", "version": "0.1.0", "left_in": "all", "seed": 0, "score": 0.2086, "threshold": 0.8, "passed": false}
+{"task": "xray-triage", "version": "0.1.0", "left_in": "all", "seed": 1, "score": 0.2032, "threshold": 0.8, "passed": false}

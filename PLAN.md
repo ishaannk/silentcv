@@ -1,15 +1,14 @@
 # Plan and status
 
-**Now:** gate 2 is passed: the tasks 0.2 are not too easy (2 of 9 attempts passed, 0 of 3 tasks solved).
-**Next step:** build 5 more tasks in the same style: several bugs, clues in data and README, and a measured proof that
-every bug matters. After 2 January: the vLLM load test (`kaggle/submit.py loadtest 3`) and the thinking baseline.
-Then the website (Phase 6). The user agreed to 8 Repair tasks and 2 models instead of 30 tasks (2026-12-29).
+**Now:** all 8 Repair tasks are built. Every bug was measured alone, and the main evaluation is preregistered.
+**Next step:** the website and README (Phase 6), which need no GPU. After 2 January, in this order: the vLLM load test
+(`kaggle/submit.py loadtest 3`), the thinking baseline, and the main Repair runs (`kaggle/submit.py repair 11`, twice).
 
 | Phase | Status |
 | --- | --- |
 | 0 Setup | Exit check passed on 2026-12-27, locally and in [CI](https://github.com/ishaannk/silentcv/actions/runs/52083684113) |
-| 1 First 8 Repair tasks | 3 of 8 built, version 0.2. Gate 1: too easy. Gate 2: hard enough |
-| 2 Agent loop, tracing, Diagnose generator | Code done. Both sandboxes agree on the first 3 tasks. Diagnose dataset done: 440 train, 60 dev, 240 test |
+| 1 First 8 Repair tasks | 8 of 8 built. Gate 1: too easy. Gate 2, after making them harder: hard enough. No model has seen the 5 new ones |
+| 2 Agent loop, tracing, Diagnose generator | Code done. Both sandboxes agree on all tasks. Diagnose dataset done: 440 train, 60 dev, 240 test |
 | 3 Full benchmark | `scripts/report.py` builds the tables. Two Groq models are answering Diagnose, about 33 a day each |
 | 4 Fine-tuning | Done, negative result: 0% on unseen bugs with all 3 seeds. The thinking baseline is still missing from the table. GRPO not tried |
 | 5 vLLM serving | Load test, merge step and Kaggle job written and rehearsed. Run after 2 January: `python kaggle/submit.py loadtest 3` |
@@ -56,6 +55,11 @@ Then the website (Phase 6). The user agreed to 8 Repair tasks and 2 models inste
 - **To continue the Groq answers after a restart:** run `python -m silentcv.run_diagnose` for `openai/gpt-oss-120b` and
   `openai/gpt-oss-20b` with `--name groq_<model> --url https://api.groq.com/openai/v1 --key GROQ_API_KEY --splits
   test_family test_both test_template --max-tokens 3500 --jobs 1 --budget 40 --yes`. Finished answers are kept.
+- **Bugs that do not matter are removed.** `scripts/leave_one_bug_in.py` repairs all bugs but one and scores the
+  result. While building the last 5 tasks it threw out four bugs: a leak that helped by accident, a threshold that was
+  tuned on balanced data, a threshold that was right by luck, and averaged masks that cost 0.015.
+- **A task must also pass on a busy machine.** With 6 checks at once on the laptop, `part-finder` and `gesture-clips` first
+  missed the training limit of 40 s. They train for fewer rounds now. Run the checks with at most 4 jobs.
 - `PROMPT.md` stays out of git because it holds personal planning.
 - The name `silentcv` was unused on GitHub, PyPI and Hugging Face on 2026-12-27. It is not reserved.
 

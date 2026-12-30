@@ -98,6 +98,20 @@ data and the README:
    training. An agent that trusts the number it is improving stops too early. It is one model and 9 attempts,
    so I call it an observation and not a law.
 
+8. *How do you know that every bug in a task matters?*
+   I repair all bugs except one and measure the score, for every bug and two seeds. If the task still passes, that
+   bug is decoration. This threw out four of my own ideas. One was a leak between train and validation that I
+   was sure would hurt. The copies made the network so certain that the chosen threshold was good anyway.
+9. *Which bugs are invisible in validation?*
+   Those that validation shares. If labels are wrong in the same way in train and validation, if both
+   miss the same cells, or if validation never touches the part that is broken (such as the catalogue in
+   `part-finder`), the score stays high. The cure is to ask what the validation score really measures.
+
+10. *Tell me about a mistake that your checks caught.*
+   Two new tasks passed all checks while the laptop was quiet. In the long check, with six runs at once, even the
+   correct repair ran out of time and scored 0. On a slow machine a good agent would have been marked as wrong. I
+   made the training cheaper and kept the time limit, then repeated all measurements, because the tasks had changed.
+
 ## Phase 2: Agent loop, tracing, statistics and Diagnose
 
 **Ideas**

@@ -1,0 +1,21 @@
+schema_version = "1.4"
+artifacts = [{ source = "/app", exclude = ["data", "cache.npz", "weights.pt"] }]
+
+[task]
+name = "silentcv/xray-triage"
+version = "0.1.0"
+description = "Repair a scan sorter with a good validation score and many false alarms."
+keywords = ["computer-vision", "debugging"]
+
+[agent]
+timeout_sec = 1200.0
+
+[environment]
+network_mode = "no-network"
+build_timeout_sec = 900.0
+cpus = 1
+memory_mb = 2048
+
+[verifier]
+timeout_sec = 60.0
+environment_mode = "separate"

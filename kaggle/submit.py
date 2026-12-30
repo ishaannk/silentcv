@@ -1,6 +1,6 @@
 """Submit a Kaggle job that is tied to the current commit.
 
-  python kaggle/submit.py gate 8
+  python kaggle/submit.py repair 11
 
 A job can wait for hours. Its launch script is stored when it is submitted, but the rest of the code is
 downloaded when it starts. Without a fixed commit the two can come from different versions.

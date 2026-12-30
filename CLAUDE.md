@@ -14,8 +14,9 @@ full brief and wins over this summary.
 - All tests (needs Docker): `uv run pytest`
 - Lint a task: `uv run harbor lint --extend-select unpinned-image tasks/<name>`
 - Check all tasks against the oracle and the cheats: `uv run python scripts/check_tasks.py`
+- Prove that every bug of a task matters: see the top of `scripts/leave_one_bug_in.py`
 - Run a task: `uv run harbor run -p tasks/<name> -a oracle`
-- Submit a Kaggle job (commit and push first): `uv run python kaggle/submit.py gate 8`
+- Submit a Kaggle job (commit and push first): `uv run python kaggle/submit.py repair 11`
 - On Windows set `PYTHONUTF8=1` before calling Harbor directly.
 
 ## Constraints
