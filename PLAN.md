@@ -1,7 +1,7 @@
 # Plan and status
 
 **Now:** all 8 Repair tasks are built. Every bug was measured alone, and the main evaluation is preregistered.
-**Next step:** the dataset and model cards, then the user approves publishing them. After 2 January, in this order: the vLLM load test
+**Next step:** the user approves the pages in `cards/`, then they are published. After 2 January, in this order: the vLLM load test
 (`kaggle/submit.py loadtest 3`), the thinking baseline, and the main Repair runs (`kaggle/submit.py repair 11`, twice).
 
 | Phase | Status |
@@ -12,7 +12,7 @@
 | 3 Full benchmark | `scripts/report.py` builds the tables. Two Groq models are answering Diagnose, about 33 a day each |
 | 4 Fine-tuning | Done, negative result: 0% on unseen bugs with all 3 seeds. The thinking baseline is still missing from the table. GRPO not tried |
 | 5 vLLM serving | Load test, merge step and Kaggle job written and rehearsed. Run after 2 January: `python kaggle/submit.py loadtest 3` |
-| 6 Publish | [Website](https://ishaannk.github.io/silentcv/) with trace viewer, rebuilt on every push. Left: final README, dataset and model cards, one upstream pull request |
+| 6 Publish | [Website](https://ishaannk.github.io/silentcv/) with trace viewer, rebuilt on every push. Pages for the dataset and the model are drafted in `cards/`, made ready by `scripts/hugging_face.py`, not published. Left: the user's approval, final README, one upstream pull request |
 | 7 Interviews | Not started |
 
 ## Free limits, checked 2026-12-27 in official docs
