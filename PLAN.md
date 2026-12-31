@@ -1,7 +1,7 @@
 # Plan and status
 
 **Now:** all 8 Repair tasks are built. Every bug was measured alone, and the main evaluation is preregistered.
-**Next step:** the user approves the pages in `cards/`, then they are published. After 2 January, in this order: the vLLM load test
+**Next step:** the user reports the TRL problem below in their own words. After 2 January, in this order: the vLLM load test
 (`kaggle/submit.py loadtest 3`), the thinking baseline, and the main Repair runs (`kaggle/submit.py repair 11`, twice).
 
 | Phase | Status |
@@ -12,7 +12,7 @@
 | 3 Full benchmark | `scripts/report.py` builds the tables. Two Groq models are answering Diagnose, about 33 a day each |
 | 4 Fine-tuning | Done, negative result: 0% on unseen bugs with all 3 seeds. The thinking baseline is still missing from the table. GRPO not tried |
 | 5 vLLM serving | Load test, merge step and Kaggle job written and rehearsed. Run after 2 January: `python kaggle/submit.py loadtest 3` |
-| 6 Publish | [Website](https://ishaannk.github.io/silentcv/) with trace viewer, rebuilt on every push. Pages for the dataset and the model are drafted in `cards/`, made ready by `scripts/hugging_face.py`, not published. Left: the user's approval, final README, one upstream pull request |
+| 6 Publish | [Website](https://ishaannk.github.io/silentcv/) with trace viewer, rebuilt on every push. [Dataset](https://huggingface.co/datasets/iskk/silentcv-diagnose) published on 2026-12-31. README done. Left: the model page (after the thinking baseline) and one upstream report |
 | 7 Interviews | Not started |
 
 ## Free limits, checked 2026-12-27 in official docs
@@ -60,6 +60,13 @@
   tuned on balanced data, a threshold that was right by luck, and averaged masks that cost 0.015.
 - **A task must also pass on a busy machine.** With 6 checks at once on the laptop, `part-finder` and `gesture-clips` first
   missed the training limit of 40 s. They train for fewer rounds now. Run the checks with at most 4 jobs.
+- **Upstream report: TRL's SFTTrainer silently drops examples** (found and reproduced 2026-12-31 with 1.20.0, the code on main
+  is the same). The default `max_length` is 1024. If the prompt alone is longer, the whole example is removed, with only a
+  progress bar. 92 of our long programs plus 8 short examples became 8 examples, and training finished without a warning. With only
+  long examples it stops with `num_samples=0`, which does not name `max_length`. We avoided this in our own training with a
+  length check. Harbor's Windows encoding problem was the first idea, but pull request 5076 already covers it. TRL and
+  Harbor both want people to understand and write their reports themselves, and TRL wants an issue before a pull request.
+- The user allowed the use of their own Kaggle account for private notebooks of this project (2026-12-31).
 - `PROMPT.md` stays out of git because it holds personal planning.
 - The name `silentcv` was unused on GitHub, PyPI and Hugging Face on 2026-12-27. It is not reserved.
 

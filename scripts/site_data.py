@@ -1,6 +1,6 @@
 """Collect everything the website shows: python scripts/site_data.py
 
-Writes site/public/data.json and copies the traces. Every number comes from results/.
+Writes site/public/data.json and docs/gap.svg (the chart in the README) and copies the traces. Every number comes from results/.
 """
 
 import json
@@ -96,10 +96,40 @@ def diagnose():
     return {"rows": rows, "verdict": verdict(files, tuned).replace("**", "").replace("`", "")}
 
 
+def chart(rows):
+    """The same chart as on the website, as a picture for the README."""
+    step, left, width = 40, 190, 420
+    height = 60 + step * len(rows) + 30
+    blue, red, ink, quiet = "#2a6fb5", "#d1481f", "#10242e", "#4c626d"
+    x = lambda value: left + width * value  # noqa: E731
+    cut = lambda value: f"{int(value * 1000 + 1e-6) / 1000:.3f}"  # noqa: E731  (never rounded up)
+    out = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 {height}" font-family="system-ui, sans-serif" font-size="15">',
+        f'<rect width="800" height="{height}" fill="#ffffff"/>',
+        f'<circle cx="26" cy="26" r="6" fill="{blue}"/><text x="40" y="31" fill="{ink}">Validation score in the project\'s own log</text>',
+        f'<circle cx="376" cy="26" r="6" fill="{red}"/><text x="390" y="31" fill="{ink}">Score on hidden photos</text>',
+    ]
+    for i, row in enumerate(rows):
+        y, a, b = 72 + step * i, row["reported"], row["hidden"]
+        out += [
+            f'<text x="20" y="{y + 5}" fill="{ink}" font-weight="600">{row["name"]}</text>',
+            f'<path d="M{left} {y}H{left + width}" stroke="#cbd7dc"/>',
+            f'<path d="M{x(a):.1f} {y}H{x(b):.1f}" stroke="{quiet}" stroke-width="3"/>',
+            f'<circle cx="{x(a):.1f}" cy="{y}" r="7" fill="{blue}" stroke="#ffffff" stroke-width="2"/>',
+            f'<circle cx="{x(b):.1f}" cy="{y}" r="7" fill="{red}" stroke="#ffffff" stroke-width="2"/>',
+            f'<circle cx="646" cy="{y}" r="5" fill="{blue}"/><text x="656" y="{y + 5}" fill="{ink}">{cut(a)}</text>',
+            f'<circle cx="720" cy="{y}" r="5" fill="{red}"/><text x="730" y="{y + 5}" fill="{ink}">{cut(b)}</text>',
+        ]
+    for value in (0, 0.5, 1):
+        out.append(f'<text x="{x(value)}" y="{height - 14}" fill="{quiet}" font-size="13" text-anchor="middle">{value}</text>')
+    return "\n".join([*out, "</svg>", ""])
+
+
 if __name__ == "__main__":
     shutil.rmtree(PUBLIC / "traces", ignore_errors=True)
     data = {"tasks": list(tasks()), "runs": list(runs()), "diagnose": diagnose()}
     (PUBLIC / "data.json").write_text(json.dumps(data), encoding="utf-8", newline="\n")
+    (ROOT / "docs" / "gap.svg").write_text(chart(data["tasks"]), encoding="utf-8", newline="\n")
     print({k: len(v) for k, v in data.items()})
     for run in data["runs"]:
         for a in run["attempts"]:

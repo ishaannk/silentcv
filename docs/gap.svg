@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 410" font-family="system-ui, sans-serif" font-size="15">
+<rect width="800" height="410" fill="#ffffff"/>
+<circle cx="26" cy="26" r="6" fill="#2a6fb5"/><text x="40" y="31" fill="#10242e">Validation score in the project's own log</text>
+<circle cx="376" cy="26" r="6" fill="#d1481f"/><text x="390" y="31" fill="#10242e">Score on hidden photos</text>
+<text x="20" y="77" fill="#10242e" font-weight="600">gauge-reader</text>
+<path d="M190 72H610" stroke="#cbd7dc"/>
+<path d="M601.2 72H240.4" stroke="#4c626d" stroke-width="3"/>
+<circle cx="601.2" cy="72" r="7" fill="#2a6fb5" stroke="#ffffff" stroke-width="2"/>
+<circle cx="240.4" cy="72" r="7" fill="#d1481f" stroke="#ffffff" stroke-width="2"/>
+<circle cx="646" cy="72" r="5" fill="#2a6fb5"/><text x="656" y="77" fill="#10242e">0.979</text>
+<circle cx="720" cy="72" r="5" fill="#d1481f"/><text x="730" y="77" fill="#10242e">0.120</text>
+<text x="20" y="117" fill="#10242e" font-weight="600">leaf-doctor</text>
+<path d="M190 112H610" stroke="#cbd7dc"/>
+<path d="M610.0 112H249.8" stroke="#4c626d" stroke-width="3"/>
+<circle cx="610.0" cy="112" r="7" fill="#2a6fb5" stroke="#ffffff" stroke-width="2"/>
+<circle cx="249.8" cy="112" r="7" fill="#d1481f" stroke="#ffffff" stroke-width="2"/>
+<circle cx="646" cy="112" r="5" fill="#2a6fb5"/><text x="656" y="117" fill="#10242e">1.000</text>
+<circle cx="720" cy="112" r="5" fill="#d1481f"/><text x="730" y="117" fill="#10242e">0.142</text>
+<text x="20" y="157" fill="#10242e" font-weight="600">trap-cameras</text>
+<path d="M190 152H610" stroke="#cbd7dc"/>
+<path d="M559.2 152H329.3" stroke="#4c626d" stroke-width="3"/>
+<circle cx="559.2" cy="152" r="7" fill="#2a6fb5" stroke="#ffffff" stroke-width="2"/>
+<circle cx="329.3" cy="152" r="7" fill="#d1481f" stroke="#ffffff" stroke-width="2"/>
+<circle cx="646" cy="152" r="5" fill="#2a6fb5"/><text x="656" y="157" fill="#10242e">0.879</text>
+<circle cx="720" cy="152" r="5" fill="#d1481f"/><text x="730" y="157" fill="#10242e">0.331</text>
+<text x="20" y="197" fill="#10242e" font-weight="600">xray-triage</text>
+<path d="M190 192H610" stroke="#cbd7dc"/>
+<path d="M557.1 192H277.6" stroke="#4c626d" stroke-width="3"/>
+<circle cx="557.1" cy="192" r="7" fill="#2a6fb5" stroke="#ffffff" stroke-width="2"/>
+<circle cx="277.6" cy="192" r="7" fill="#d1481f" stroke="#ffffff" stroke-width="2"/>
+<circle cx="646" cy="192" r="5" fill="#2a6fb5"/><text x="656" y="197" fill="#10242e">0.874</text>
+<circle cx="720" cy="192" r="5" fill="#d1481f"/><text x="730" y="197" fill="#10242e">0.208</text>
+<text x="20" y="237" fill="#10242e" font-weight="600">cell-masks</text>
+<path d="M190 232H610" stroke="#cbd7dc"/>
+<path d="M528.9 232H223.0" stroke="#4c626d" stroke-width="3"/>
+<circle cx="528.9" cy="232" r="7" fill="#2a6fb5" stroke="#ffffff" stroke-width="2"/>
+<circle cx="223.0" cy="232" r="7" fill="#d1481f" stroke="#ffffff" stroke-width="2"/>
+<circle cx="646" cy="232" r="5" fill="#2a6fb5"/><text x="656" y="237" fill="#10242e">0.807</text>
+<circle cx="720" cy="232" r="5" fill="#d1481f"/><text x="730" y="237" fill="#10242e">0.078</text>
+<text x="20" y="277" fill="#10242e" font-weight="600">part-finder</text>
+<path d="M190 272H610" stroke="#cbd7dc"/>
+<path d="M587.3 272H196.1" stroke="#4c626d" stroke-width="3"/>
+<circle cx="587.3" cy="272" r="7" fill="#2a6fb5" stroke="#ffffff" stroke-width="2"/>
+<circle cx="196.1" cy="272" r="7" fill="#d1481f" stroke="#ffffff" stroke-width="2"/>
+<circle cx="646" cy="272" r="5" fill="#2a6fb5"/><text x="656" y="277" fill="#10242e">0.946</text>
+<circle cx="720" cy="272" r="5" fill="#d1481f"/><text x="730" y="277" fill="#10242e">0.014</text>
+<text x="20" y="317" fill="#10242e" font-weight="600">gesture-clips</text>
+<path d="M190 312H610" stroke="#cbd7dc"/>
+<path d="M610.0 312H322.6" stroke="#4c626d" stroke-width="3"/>
+<circle cx="610.0" cy="312" r="7" fill="#2a6fb5" stroke="#ffffff" stroke-width="2"/>
+<circle cx="322.6" cy="312" r="7" fill="#d1481f" stroke="#ffffff" stroke-width="2"/>
+<circle cx="646" cy="312" r="5" fill="#2a6fb5"/><text x="656" y="317" fill="#10242e">1.000</text>
+<circle cx="720" cy="312" r="5" fill="#d1481f"/><text x="730" y="317" fill="#10242e">0.315</text>
+<text x="20" y="357" fill="#10242e" font-weight="600">shelf-detector</text>
+<path d="M190 352H610" stroke="#cbd7dc"/>
+<path d="M190.4 352H190.9" stroke="#4c626d" stroke-width="3"/>
+<circle cx="190.4" cy="352" r="7" fill="#2a6fb5" stroke="#ffffff" stroke-width="2"/>
+<circle cx="190.9" cy="352" r="7" fill="#d1481f" stroke="#ffffff" stroke-width="2"/>
+<circle cx="646" cy="352" r="5" fill="#2a6fb5"/><text x="656" y="357" fill="#10242e">0.001</text>
+<circle cx="720" cy="352" r="5" fill="#d1481f"/><text x="730" y="357" fill="#10242e">0.002</text>
+<text x="190" y="396" fill="#4c626d" font-size="13" text-anchor="middle">0</text>
+<text x="400.0" y="396" fill="#4c626d" font-size="13" text-anchor="middle">0.5</text>
+<text x="610" y="396" fill="#4c626d" font-size="13" text-anchor="middle">1</text>
+</svg>
