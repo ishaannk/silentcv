@@ -10,7 +10,7 @@ The user still has to report the TRL problem below in their own words.
 | 0 Setup | Exit check passed on 2026-12-27, locally and in [CI](https://github.com/ishaannk/silentcv/actions/runs/52083684113) |
 | 1 First 8 Repair tasks | 8 of 8 built. Gate 1: too easy. Gate 2, after making them harder: hard enough. No model has seen the 5 new ones |
 | 2 Agent loop, tracing, Diagnose generator | Code done. Both sandboxes agree on all tasks. Diagnose dataset done: 440 train, 60 dev, 240 test |
-| 3 Full benchmark | `scripts/report.py` builds the tables. Two Groq models are answering Diagnose, about 33 a day each |
+| 3 Full benchmark | `scripts/report.py` builds the tables. Diagnose: `gpt-oss-120b` done (50.6% on unseen bugs), `gpt-oss-20b` still answering. Repair: queued on Kaggle for 2027-01-02 |
 | 4 Fine-tuning | Done, negative result: 0% on unseen bugs with all 3 seeds. The thinking baseline is still missing from the table. GRPO not tried |
 | 5 vLLM serving | Done on 2027-01-01. vLLM is slower than Hugging Face for our long prompts on a T4, and faster for short ones. See `results/TABLES.md` |
 | 6 Publish | [Website](https://ishaannk.github.io/silentcv/) with trace viewer, rebuilt on every push. [Dataset](https://huggingface.co/datasets/iskk/silentcv-diagnose) published on 2026-12-31. README done. Left: the model page (after the thinking baseline) and one upstream report |

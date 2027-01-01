@@ -44,8 +44,8 @@ Correct answers in percent with 95% bootstrap intervals over instances. Instance
 
 | Run | Unseen bugs (main metric) | New bugs, known templates | Known bugs, new templates | New bugs, new templates | Class right, unseen bugs | Cut off |
 | --- | --- | --- | --- | --- | --- | --- |
-| groq_gpt-oss-120b | not finished (216 of 240) | | | | | |
-| groq_gpt-oss-20b | not finished (166 of 240) | | | | | |
+| groq_gpt-oss-120b | 50.6 [42.5, 58.1] | 52.0 [42.0, 62.0] | 40.0 [28.7, 51.2] | 48.3 [35.0, 61.7] | 58.7 [50.6, 66.2] | 25 |
+| groq_gpt-oss-20b | not finished (188 of 240) | | | | | |
 | qwen3-4b_3shot | 3.7 [1.2, 6.9] | 5.0 [1.0, 10.0] | 8.7 [3.8, 15.0] | 1.6 [0.0, 5.0] | 6.8 [3.1, 11.2] | 0 |
 | qwen3-4b_direct | 1.2 [0.0, 3.1] | 0.0 [0.0, 0.0] | 2.5 [0.0, 6.2] | 3.3 [0.0, 8.3] | 6.8 [3.1, 11.2] | 0 |
 | qwen3-4b fine-tuned (3 seeds) | 0.0 [0.0, 0.0] | 0.0 [0.0, 0.0] | 21.2 [12.9, 30.0] | 0.0 [0.0, 0.0] | 0.0 [0.0, 0.0] | 0 |

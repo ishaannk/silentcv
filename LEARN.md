@@ -204,6 +204,12 @@ training. On known bugs in new programs it improved over the untouched model. Th
    It is the width of the two thin matrices. A higher rank can express more, but needs more memory and can
    memorise more. Here the model already memorised too well, so I would not expect more rank to help.
 
+6. *A model named the right kind of bug 11 times out of 11 and still got 0%. What did you do?*
+   I suspected my own answer key first. Two lines of the program disagreed: one added 1 to the class number, the other did not. The
+   log counted cells of the class "debris", which the data does not contain, so the line without `+ 1` is the broken one. The key was right. The
+   model had seen the contradiction and blamed the wrong side. That is a real limit of reading code without using
+   the evidence in the log.
+
 ## Phase 5: Serving with vLLM
 
 **What came out** (one T4, fine-tuned Qwen3-4B, 128 tokens per answer, output tokens per second)

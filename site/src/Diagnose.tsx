@@ -1,6 +1,8 @@
 import type { Data } from "./data";
 
 const NAMES: Record<string, string> = {
+  "gpt-oss-120b": "gpt-oss-120b, direct question, a much larger model",
+  "gpt-oss-20b": "gpt-oss-20b, direct question",
   "qwen3-4b_direct": "Qwen3-4B, direct question",
   "qwen3-4b_3shot": "Qwen3-4B, with 3 solved examples",
   "qwen3-4b fine-tuned (3 seeds)": "Qwen3-4B, fine-tuned (3 seeds)",
@@ -45,6 +47,7 @@ export function Diagnose({ rows, verdict }: Data["diagnose"]) {
       </div>
       <p className="note">
         Correct answers with 95% intervals. The examples come from few templates, so the intervals are probably too narrow.
+        gpt-oss-120b had to stop at 3,500 tokens. 25 of its 240 answers were cut off and count as wrong.
       </p>
     </section>
   );

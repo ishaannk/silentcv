@@ -29,7 +29,8 @@ time the true score was 0.456. It never repaired the validation itself.
   last validation score that the agent saw was 0.967 or higher. This is one model on 3 tasks, so it is an
   observation and not a law. The main evaluation has not run yet.
 - **Fine-tuning a small model did not teach it to debug.** Qwen3-4B learned 440 examples almost perfectly, and then named 0% of new
-  kinds of bugs correctly. The same model without training, with 3 examples in the prompt, got 3.7%.
+  kinds of bugs correctly. The same model without training, with 3 examples in the prompt, got 3.7%. A much larger
+  model, `gpt-oss-120b`, got 50.6% without any training. 25 of its 240 answers were cut off at our length limit and count as wrong.
 
 - **vLLM was not faster for our prompts.** On one old T4 card and with 4 requests at once, vLLM wrote 13.9 tokens per second and
   plain Hugging Face 24.4. With very short prompts vLLM won, 92.2 to 62.8. On this card vLLM cannot use its fast attention code and reads
