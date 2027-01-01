@@ -1,6 +1,6 @@
 """Submit a Kaggle job that is tied to the current commit.
 
-  python kaggle/submit.py loadtest 3
+  python kaggle/submit.py loadtest 3 long
   python kaggle/submit.py repair 11 qwen35b-1     # a job with several parts: every part is its own notebook
 
 A job can wait for hours. Its launch script is stored when it is submitted, but the rest of the code is

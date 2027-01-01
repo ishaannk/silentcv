@@ -9,6 +9,12 @@ import sys
 from pathlib import Path
 
 COMMIT = "main"  # kaggle/submit.py puts the real commit here
+PART = ""  # and the name of one of these parts here
+PARTS = {
+    "long": ["long"],  # our real prompts
+    "short": ["short", "long"],  # short prompts for both, and for Hugging Face also the long ones, with the time to the first token
+}
+kinds = PARTS[PART]
 os.environ["CUDA_VISIBLE_DEVICES"] = "0"
 
 subprocess.run(["git", "clone", "-q", "https://github.com/ishaannk/silentcv", "/root/silentcv"], check=True)
@@ -28,11 +34,14 @@ server = serve_model.start("/tmp/merged", "--served-model-name", "seed0", "--max
                            "--gpu-memory-utilization", "0.92", "--tool-call-parser", "hermes")  # fmt: skip
 here = "cd /root/silentcv && python -m silentcv"
 try:
-    # The merged model must answer like the one we evaluated after training.
-    shell(f"{here}.run_diagnose --model seed0 --url {serve_model.URL}/v1 --name check_seed0 --no-thinking --splits test_template --yes")
-    shell("cp /root/silentcv/results/diagnose/check_seed0.jsonl /kaggle/working/loadtest/")
-    shell(f"{here}.loadtest --model seed0 --url {serve_model.URL}/v1 --out results/loadtest/vllm.jsonl")
+    if PART == "long":  # the merged model must answer like the one we evaluated after training
+        shell(f"{here}.run_diagnose --model seed0 --url {serve_model.URL}/v1 --name check_seed0 --no-thinking --splits test_template --yes")
+        shell("cp /root/silentcv/results/diagnose/check_seed0.jsonl /kaggle/working/loadtest/")
+    out = f"results/loadtest/vllm_{kinds[0]}.jsonl"
+    shell(f"{here}.loadtest --model seed0 --url {serve_model.URL}/v1 --prompts {kinds[0]} --out {out}")
 finally:
     server.terminate()
     server.wait()
-shell("/opt/train/bin/python /root/silentcv/training/generate_speed.py /tmp/merged /kaggle/working/loadtest/generate.jsonl")
+for kind in kinds:
+    out = f"/kaggle/working/loadtest/generate_{kind}_{PART}.jsonl"
+    shell(f"/opt/train/bin/python /root/silentcv/training/generate_speed.py /tmp/merged {out} {kind}")

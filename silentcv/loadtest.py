@@ -20,6 +20,13 @@ from .diagnose import prompt
 from .run_diagnose import load
 
 
+def prompts(kind):
+    """Prompts that all differ. `long` are our real ones with about 3,400 tokens, `short` have about 30."""
+    if kind == "long":
+        return [prompt(row) for row in load("train")]
+    return [f"Camera {row['id']} hangs in a forest. Tell a long story about what it sees." for row in load("train")]
+
+
 def ask(url, model, text, tokens):
     """Send one request and time it. The answer is streamed, so we can see when the first token arrives."""
     body = {
@@ -60,8 +67,9 @@ def main():
     parser.add_argument("--per-client", type=int, default=6, help="requests per client and level")
     parser.add_argument("--least", type=int, default=20, help="least number of requests per level")
     parser.add_argument("--tokens", type=int, default=128)
+    parser.add_argument("--prompts", choices=["long", "short"], default="long")
     args = parser.parse_args()
-    texts = [prompt(row) for row in load("train")]
+    texts = prompts(args.prompts)
     ask(args.url, args.model, texts.pop(), 8)  # the first request of a server is always slow
     args.out.parent.mkdir(parents=True, exist_ok=True)
     with open(args.out, "a", encoding="utf-8", newline="\n") as file:
@@ -71,7 +79,7 @@ def main():
             assert len(batch) == count, "not enough unused prompts"
             with ThreadPoolExecutor(clients) as pool:
                 rows = list(pool.map(lambda text: ask(args.url, args.model, text, args.tokens), batch))
-            result = {"model": args.model, "clients": clients, "tokens": args.tokens, **summary(rows)}
+            result = {"model": args.model, "prompts": args.prompts, "clients": clients, "tokens": args.tokens, **summary(rows)}
             print(json.dumps(result), flush=True)
             file.write(json.dumps(result | {"rows": rows}) + "\n")
 
