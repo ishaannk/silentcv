@@ -20,9 +20,10 @@ def shell(command):
 
 def save_as_we_go(kind):
     """Let results and cached answers land in the notebook's output at once. A session that is cut off at
-    its time limit then keeps everything that was finished."""
+    its time limit then keeps everything that was finished. Results that are already in the repository move along,
+    so that a run continues where the last one stopped."""
     shell(
-        f"cd /root/silentcv && mkdir -p results /kaggle/working/{kind} /kaggle/working/cache && "
+        f"cd /root/silentcv && mkdir -p results/{kind} /kaggle/working/cache && mv results/{kind} /kaggle/working/{kind} && "
         f"ln -s /kaggle/working/{kind} results/{kind} && ln -s /kaggle/working/cache cache"
     )
 

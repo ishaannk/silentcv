@@ -108,6 +108,12 @@ Written on 2026-12-30, before any model saw the five new tasks.
 
 ## Changes
 
+- 2027-01-01: `openai/gpt-oss-20b` cannot be the second model of the main evaluation. Its weights are in a format (MXFP4) that
+  vLLM does not support on T4 cards ([source](https://github.com/vllm-project/vllm/pull/29901)). The new second model is
+  `QuantTrio/Qwen3-Coder-30B-A3B-Instruct-AWQ`, a 4-bit version of a model made for coding agents. It has the same
+  context, turns and temperature as the first one, but no thinking mode. Chosen because it fits two T4 cards with room for the
+  conversation. Both models are from the Qwen family, so the result says little about other families. Neither had made an
+  attempt in the main evaluation when this was written.
 - 2026-12-30: we found a flaw in the folder sandbox that both gates used. The project was at a path like
   `/tmp/silentcv-x_2c8d2l/app`. The model often left out the last part and got "Permission denied". In 3 of the 4 failures
   of gate 2 that ended at the turn limit, it ran 5 to 9 commands before it saw the project. The verdict does not change:

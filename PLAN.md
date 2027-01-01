@@ -1,8 +1,9 @@
 # Plan and status
 
-**Now:** all 8 Repair tasks are built. Every bug was measured alone, and the main evaluation is preregistered.
-**Next step:** the user reports the TRL problem below in their own words. After 2 January, in this order: the vLLM load test
-(`kaggle/submit.py loadtest 3`), the thinking baseline, and the main Repair runs (`kaggle/submit.py repair 11`, twice).
+**Now:** all tasks, the website and the dataset are public. The vLLM load test is running on Kaggle (2027-01-01).
+**Next step:** when the quota resets (2027-01-02, 00:00 UTC) submit `diagnose 5`, `repair 11 qwen35b-1`, `repair 11 qwen35b-2` and
+`repair 11 coder30b`, at most two at a time. Then read at least 30 failures, and write up everything (Phase 7).
+The user still has to report the TRL problem below in their own words.
 
 | Phase | Status |
 | --- | --- |

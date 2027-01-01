@@ -1,4 +1,7 @@
-"""Kaggle: Diagnose baselines for the untouched model. Direct answer, few-shot, and with thinking."""
+"""Kaggle: Diagnose baselines for the untouched model. Direct answer, few-shot, and with thinking.
+
+Answers that are already in results/diagnose are not asked again.
+"""
 
 import subprocess
 import sys

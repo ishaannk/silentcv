@@ -17,7 +17,7 @@ full brief and wins over this summary.
 - Prove that every bug of a task matters: see the top of `scripts/leave_one_bug_in.py`
 - Website: `uv run python scripts/site_data.py`, then `npm ci && npm run dev` in `site/`
 - Run a task: `uv run harbor run -p tasks/<name> -a oracle`
-- Submit a Kaggle job (commit and push first): `uv run python kaggle/submit.py repair 11`
+- Submit a Kaggle job (commit and push first): `uv run python kaggle/submit.py repair 11 qwen35b-1`
 - On Windows set `PYTHONUTF8=1` before calling Harbor directly.
 
 ## Constraints
