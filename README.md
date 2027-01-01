@@ -31,6 +31,11 @@ time the true score was 0.456. It never repaired the validation itself.
 - **Fine-tuning a small model did not teach it to debug.** Qwen3-4B learned 440 examples almost perfectly, and then named 0% of new
   kinds of bugs correctly. The same model without training, with 3 examples in the prompt, got 3.8%.
 
+- **vLLM was not faster for our prompts.** On one old T4 card and with 4 requests at once, vLLM wrote 13.9 tokens per second and
+  plain Hugging Face 24.4. With very short prompts vLLM won, 92.2 to 62.8. On this card vLLM cannot use its fast attention code and reads
+  long prompts slowly: 5.1 seconds to the first word against 2.0. But vLLM could serve 16 long requests at once, where
+  Hugging Face ran out of memory at 8.
+
 All numbers are in [`results/TABLES.md`](results/TABLES.md). The rules were written down before each run, in
 [`PREREGISTRATION.md`](PREREGISTRATION.md), together with every later change and every mistake that we found.
 

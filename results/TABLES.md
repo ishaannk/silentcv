@@ -44,10 +44,27 @@ Correct answers in percent with 95% bootstrap intervals over instances. Instance
 
 | Run | Unseen bugs (main metric) | New bugs, known templates | Known bugs, new templates | New bugs, new templates | Class right, unseen bugs | Cut off |
 | --- | --- | --- | --- | --- | --- | --- |
-| groq_gpt-oss-120b | not finished (175 of 240) | | | | | |
-| groq_gpt-oss-20b | not finished (140 of 240) | | | | | |
+| groq_gpt-oss-120b | not finished (216 of 240) | | | | | |
+| groq_gpt-oss-20b | not finished (166 of 240) | | | | | |
 | qwen3-4b_3shot | 3.8 [1.2, 6.9] | 5.0 [1.0, 10.0] | 8.8 [3.8, 15.0] | 1.7 [0.0, 5.0] | 6.9 [3.1, 11.2] | 0 |
 | qwen3-4b_direct | 1.2 [0.0, 3.1] | 0.0 [0.0, 0.0] | 2.5 [0.0, 6.2] | 3.3 [0.0, 8.3] | 6.9 [3.1, 11.2] | 0 |
 | qwen3-4b fine-tuned (3 seeds) | 0.0 [0.0, 0.0] | 0.0 [0.0, 0.0] | 21.2 [12.9, 30.0] | 0.0 [0.0, 0.0] | 0.0 [0.0, 0.0] | 0 |
 
 **Does fine-tuning help?** No. No seed got a single unseen bug right, so there can be no gain over any baseline, finished or not.
+
+## Speed: vLLM and Hugging Face generate
+
+The fine-tuned Qwen3-4B in float16 on one T4, 128 tokens per answer. Long prompts are our real ones with about 3,400 tokens, short ones have about 30. vLLM answers clients that each send their next request at once. Hugging Face works on fixed batches of the same size.
+
+| Prompts | At once | vLLM, output tokens/s | Hugging Face, output tokens/s | vLLM, first token p50 (s) | p95 (s) | vLLM, whole answer p50 (s) | p95 (s) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| long | 1 | 10.3 | 14.1 | 5.1 | 8.1 | 11.7 | 15.1 |
+| long | 4 | 13.9 | 24.4 | 12.2 | 23.4 | 38.0 | 47.3 |
+| long | 8 | 15.8 | out of memory | 14.5 | 33.5 | 64.2 | 87.8 |
+| long | 16 | 15.5 | out of memory | 50.8 | 81.4 | 124.4 | 181.7 |
+| short | 1 | 17.8 | 17.7 | 0.1 | 0.1 | 7.4 | 9.6 |
+| short | 4 | 92.2 | 62.8 | 0.1 | 0.1 | 5.6 | 5.6 |
+| short | 8 | 170.7 | 124.1 | 0.2 | 0.2 | 6.0 | 6.1 |
+| short | 16 | 300.0 | 242.3 | 0.4 | 0.4 | 6.8 | 6.8 |
+
+Hugging Face needs 2.0 s to the first token for one long prompt (one measurement, in a second run).

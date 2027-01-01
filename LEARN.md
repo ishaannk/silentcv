@@ -206,7 +206,14 @@ training. On known bugs in new programs it improved over the untouched model. Th
 
 ## Phase 5: Serving with vLLM
 
-The measurements are not done yet. They need a Kaggle GPU. The ideas do not depend on them.
+**What came out** (one T4, fine-tuned Qwen3-4B, 128 tokens per answer, output tokens per second)
+
+| At once | vLLM, long prompts | Hugging Face, long | vLLM, short prompts | Hugging Face, short |
+| --- | --- | --- | --- | --- |
+| 1 | 10.3 | 14.1 | 17.8 | 17.7 |
+| 4 | 13.9 | 24.4 | 92.2 | 62.8 |
+| 8 | 15.8 | out of memory | 170.7 | 124.1 |
+| 16 | 15.5 | out of memory | 300.0 | 242.3 |
 
 **Ideas**
 
@@ -244,6 +251,15 @@ Link: [vLLM documentation](https://docs.vllm.ai/en/stable/)
 5. *Why merge the adapter before serving?*
    LoRA is an addition to the weights, so it can be added once. Then serving needs no extra step and no
    special support. I checked that the merged model gives the same output as the model with the adapter.
+
+6. *Was vLLM faster?*
+   Not for our work. Our prompts have about 3,400 tokens and the answers only 128. vLLM was slower than plain Hugging Face with 1
+   and 4 requests. First I checked that the model was right: all 80 test answers were the same as before. Then the log
+   showed the reason: FlashAttention needs a newer card, so vLLM used a slower replacement and read only about 650 prompt tokens
+   per second. To test that idea I repeated both with short prompts, and there vLLM won by 23 to 46% from 4 requests on.
+7. *So which one would you use?*
+   It depends on the work and the card. Here vLLM still has one advantage for long prompts: it served 16 requests where Hugging Face ran out
+   of memory at 8. With a newer card I would measure again and not assume.
 
 ## Phase 6: Website
 

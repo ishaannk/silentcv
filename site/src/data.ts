@@ -51,6 +51,15 @@ export interface Data {
   tasks: Task[];
   runs: Run[];
   diagnose: { rows: DiagnoseRow[]; verdict: string };
+  speed: SpeedRow[];
+}
+
+export interface SpeedRow {
+  prompts: "long" | "short";
+  at_once: number;
+  vllm: number;
+  plain: number | null;
+  first_token: number;
 }
 
 /** Three decimals, cut off and never rounded up, so 0.9969 does not become 1. */

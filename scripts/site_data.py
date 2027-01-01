@@ -125,9 +125,17 @@ def chart(rows):
     return "\n".join([*out, "</svg>", ""])
 
 
+def speed():
+    for kind in ("long", "short"):
+        plain = {r["batch"]: r.get("output_tokens_per_second") for r in read(ROOT / f"results/loadtest/generate_{kind}.jsonl")}
+        for r in read(ROOT / f"results/loadtest/vllm_{kind}.jsonl"):
+            row = {"prompts": kind, "at_once": r["clients"], "vllm": r["output_tokens_per_second"], "plain": plain[r["clients"]]}
+            yield row | {"first_token": r["first_token_p50"]}
+
+
 if __name__ == "__main__":
     shutil.rmtree(PUBLIC / "traces", ignore_errors=True)
-    data = {"tasks": list(tasks()), "runs": list(runs()), "diagnose": diagnose()}
+    data = {"tasks": list(tasks()), "runs": list(runs()), "diagnose": diagnose(), "speed": list(speed())}
     (PUBLIC / "data.json").write_text(json.dumps(data), encoding="utf-8", newline="\n")
     (ROOT / "docs" / "gap.svg").write_text(chart(data["tasks"]), encoding="utf-8", newline="\n")
     print({k: len(v) for k, v in data.items()})

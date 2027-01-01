@@ -111,7 +111,8 @@ Written on 2026-12-30, before any model saw the five new tasks.
 - 2027-01-01: the speed test with our real prompts (about 3,400 tokens in, 128 out) was slower in vLLM than in plain Hugging Face
   `generate`. We did not expect that, so this is an explanation made afterwards: on a T4, vLLM cannot use its fast attention code
   and reads long prompts slowly. To test it we run both again with short prompts. If the explanation is right, vLLM must
-  win there. We publish both results, whatever comes out.
+  win there. We publish both results, whatever comes out. **Result:** it won with 4, 8 and 16 requests at once (92.2 against 62.8
+  output tokens per second with 4) and was equal with one. Hugging Face needed 2.0 s to the first token of a long prompt, vLLM 5.1 s.
 - 2027-01-01: `openai/gpt-oss-20b` cannot be the second model of the main evaluation. Its weights are in a format (MXFP4) that
   vLLM does not support on T4 cards ([source](https://github.com/vllm-project/vllm/pull/29901)). The new second model is
   `QuantTrio/Qwen3-Coder-30B-A3B-Instruct-AWQ`, a 4-bit version of a model made for coding agents. It has the same

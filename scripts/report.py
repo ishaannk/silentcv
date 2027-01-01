@@ -114,12 +114,34 @@ def repair(folder, title):
     return lines
 
 
+def speed(folder):
+    cut = lambda value: f"{int(value * 10) / 10:.1f}"  # noqa: E731  (speeds are never rounded up)
+    lines = [
+        "## Speed: vLLM and Hugging Face generate", "",
+        "The fine-tuned Qwen3-4B in float16 on one T4, 128 tokens per answer. Long prompts are our real ones with about 3,400 "
+        "tokens, short ones have about 30. vLLM answers clients that each send their next request at once. Hugging Face works "
+        "on fixed batches of the same size.", "",
+        "| Prompts | At once | vLLM, output tokens/s | Hugging Face, output tokens/s | vLLM, first token p50 (s) | p95 (s) | vLLM, whole answer p50 (s) | p95 (s) |",
+        "| --- | --- | --- | --- | --- | --- | --- | --- |",
+    ]  # fmt: skip
+    for kind in ("long", "short"):
+        plain = {r["batch"]: r.get("output_tokens_per_second") for r in read(folder / f"generate_{kind}.jsonl")}
+        for r in read(folder / f"vllm_{kind}.jsonl"):
+            other = cut(plain[r["clients"]]) if plain[r["clients"]] else "out of memory"
+            times = [f"{r[k]:.1f}" for k in ("first_token_p50", "first_token_p95", "latency_p50", "latency_p95")]
+            lines.append(f"| {kind} | {r['clients']} | {cut(r['output_tokens_per_second'])} | {other} | {' | '.join(times)} |")
+    first = read(folder / "generate_long_again.jsonl")[0]["first_token_seconds"]
+    lines += ["", f"Hugging Face needs {first:.1f} s to the first token for one long prompt (one measurement, in a second run).", ""]
+    return lines
+
+
 def main():
     lines = ["# Results", "", "Made by `python scripts/report.py` from the files in this folder. Do not edit.", ""]
     for name, title in (("gate", "difficulty gate 1, tasks 0.1"), ("gate2", "difficulty gate 2, tasks 0.2"), ("repair", "all tasks")):
         if any((ROOT / "results" / name).glob("*/attempts.jsonl")):
             lines += repair(ROOT / "results" / name, title)
     lines += diagnose(ROOT / "results" / "diagnose")
+    lines += speed(ROOT / "results" / "loadtest")
     text = "\n".join(lines).rstrip() + "\n"
     (ROOT / "results" / "TABLES.md").write_text(text, encoding="utf-8", newline="\n")
     print(text)

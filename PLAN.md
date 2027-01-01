@@ -1,6 +1,6 @@
 # Plan and status
 
-**Now:** all tasks, the website and the dataset are public. The vLLM load test is running on Kaggle (2027-01-01).
+**Now:** all tasks, the website and the dataset are public. The vLLM load test is done.
 **Next step:** when the quota resets (2027-01-02, 00:00 UTC) submit `diagnose 5`, `repair 11 qwen35b-1`, `repair 11 qwen35b-2` and
 `repair 11 coder30b`, at most two at a time. Then read at least 30 failures, and write up everything (Phase 7).
 The user still has to report the TRL problem below in their own words.
@@ -12,7 +12,7 @@ The user still has to report the TRL problem below in their own words.
 | 2 Agent loop, tracing, Diagnose generator | Code done. Both sandboxes agree on all tasks. Diagnose dataset done: 440 train, 60 dev, 240 test |
 | 3 Full benchmark | `scripts/report.py` builds the tables. Two Groq models are answering Diagnose, about 33 a day each |
 | 4 Fine-tuning | Done, negative result: 0% on unseen bugs with all 3 seeds. The thinking baseline is still missing from the table. GRPO not tried |
-| 5 vLLM serving | Load test, merge step and Kaggle job written and rehearsed. Run after 2 January: `python kaggle/submit.py loadtest 3` |
+| 5 vLLM serving | Done on 2027-01-01. vLLM is slower than Hugging Face for our long prompts on a T4, and faster for short ones. See `results/TABLES.md` |
 | 6 Publish | [Website](https://ishaannk.github.io/silentcv/) with trace viewer, rebuilt on every push. [Dataset](https://huggingface.co/datasets/iskk/silentcv-diagnose) published on 2026-12-31. README done. Left: the model page (after the thinking baseline) and one upstream report |
 | 7 Interviews | Not started |
 

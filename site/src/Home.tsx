@@ -2,6 +2,7 @@ import type { Data } from "./data";
 import { Diagnose } from "./Diagnose";
 import { GapChart } from "./GapChart";
 import { Attempts } from "./Attempts";
+import { Speed } from "./Speed";
 
 const REPO = "https://github.com/ishaannk/silentcv";
 
@@ -28,6 +29,7 @@ export function Home({ data }: { data: Data }) {
         <GapChart tasks={data.tasks} />
         <Attempts runs={data.runs} />
         <Diagnose {...data.diagnose} />
+        <Speed rows={data.speed} />
         <section>
           <h2>What these numbers cannot tell you</h2>
           <ul className="limits">

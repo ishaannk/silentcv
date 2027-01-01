@@ -1,0 +1,4 @@
+{"prompts": "short", "batch": 1, "tokens": 128, "first_token_seconds": 0.06359866399998282, "batch_seconds": 7.219424744750029, "output_tokens_per_second": 17.729944493580557}
+{"prompts": "short", "batch": 4, "tokens": 128, "first_token_seconds": 0.10506507700006296, "batch_seconds": 8.148464220999983, "output_tokens_per_second": 62.833926260667454}
+{"prompts": "short", "batch": 8, "tokens": 128, "first_token_seconds": 0.19347979900021528, "batch_seconds": 8.24523195949996, "output_tokens_per_second": 124.19298875153797}
+{"prompts": "short", "batch": 16, "tokens": 128, "first_token_seconds": 0.34476013900007274, "batch_seconds": 8.45129985074999, "output_tokens_per_second": 242.32958671064725}

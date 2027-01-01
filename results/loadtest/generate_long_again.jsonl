@@ -1,0 +1,4 @@
+{"prompts": "long", "batch": 1, "tokens": 128, "first_token_seconds": 1.9995184839999638, "batch_seconds": 8.735267139250027, "output_tokens_per_second": 14.653243908805008}
+{"prompts": "long", "batch": 4, "tokens": 128, "first_token_seconds": 9.527880807999964, "batch_seconds": 21.318877338999982, "output_tokens_per_second": 24.016274021304383}
+{"prompts": "long", "batch": 8, "tokens": 128, "error": "out of memory"}
+{"prompts": "long", "batch": 16, "tokens": 128, "error": "out of memory"}
