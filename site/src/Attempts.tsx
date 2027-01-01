@@ -1,4 +1,4 @@
-import { ending, percent, score, shortModel, type Run } from "./data";
+import { ending, score, shortModel, type Run } from "./data";
 
 function RunTable({ run }: { run: Run }) {
   const passed = run.attempts.filter((a) => a.passed).length;
@@ -8,7 +8,7 @@ function RunTable({ run }: { run: Run }) {
       <p>
         {shortModel(run.model)} passed {passed} of {run.attempts.length} attempts.{" "}
         {run.pass_at_1
-          ? `Chance to pass at the first attempt: ${percent(run.pass_at_1)}.`
+          ? `Chance to pass at the first attempt: ${run.pass_at_1}.`
           : "This run was not finished, so it has no pass rate."}
       </p>
       <div className="scroll">

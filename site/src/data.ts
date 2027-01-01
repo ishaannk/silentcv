@@ -1,10 +1,7 @@
 // The shape of public/data.json, which scripts/site_data.py makes from the result files.
 
-export interface Interval {
-  mean: number;
-  low: number;
-  high: number;
-}
+/** A mean with its 95% interval, such as "3.7% (1.2 to 6.9)". Python writes the text, so it matches the tables. */
+export type Interval = string;
 
 export interface Task {
   name: string;
@@ -64,9 +61,6 @@ export interface SpeedRow {
 
 /** Three decimals, cut off and never rounded up, so 0.9969 does not become 1. */
 export const score = (value: number) => (Math.floor(value * 1000 + 1e-6) / 1000).toFixed(3);
-
-export const percent = ({ mean, low, high }: Interval) =>
-  `${(100 * mean).toFixed(1)}% (${(100 * low).toFixed(1)} to ${(100 * high).toFixed(1)})`;
 
 export const shortModel = (name: string) => name.split("/").pop() ?? name;
 

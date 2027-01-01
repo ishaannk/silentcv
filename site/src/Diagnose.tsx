@@ -1,4 +1,4 @@
-import { percent, type Data } from "./data";
+import type { Data } from "./data";
 
 const NAMES: Record<string, string> = {
   "qwen3-4b_direct": "Qwen3-4B, direct question",
@@ -30,8 +30,8 @@ export function Diagnose({ rows, verdict }: Data["diagnose"]) {
                 <td>{NAMES[row.name] ?? row.name}</td>
                 {row.unseen && row.known ? (
                   <>
-                    <td className="number">{percent(row.unseen)}</td>
-                    <td className="number">{percent(row.known)}</td>
+                    <td className="number">{row.unseen}</td>
+                    <td className="number">{row.known}</td>
                   </>
                 ) : (
                   <td colSpan={2} className="number quiet">

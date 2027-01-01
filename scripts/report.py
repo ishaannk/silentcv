@@ -29,8 +29,10 @@ def read(path):
 
 
 def percent(values):
+    """Mean and interval. The mean is cut after one decimal, so that a score never looks better than it is."""
     low, high = bootstrap_interval(values)
-    return f"{100 * np.mean(values):.1f} [{100 * low:.1f}, {100 * high:.1f}]"
+    mean = np.floor(1000 * np.mean(values) + 1e-6) / 10
+    return f"{mean:.1f} [{100 * low:.1f}, {100 * high:.1f}]"
 
 
 def per_instance(runs, column="correct"):

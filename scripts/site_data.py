@@ -8,10 +8,9 @@ import re
 import shutil
 from collections import defaultdict
 
-import numpy as np
-from report import ATTEMPTS, INSTANCES, ROOT, SPLITS, TUNED, UNSEEN, per_instance, pick, read, verdict
+from report import ATTEMPTS, INSTANCES, ROOT, SPLITS, TUNED, UNSEEN, per_instance, percent, pick, read, verdict
 
-from silentcv.stats import bootstrap_interval, pass_at_k
+from silentcv.stats import pass_at_k
 
 PUBLIC = ROOT / "site" / "public"
 TASKS = {  # what it does, what its score means
@@ -33,8 +32,9 @@ SCORE = re.compile(r"val (?:accuracy|mAP50|F1|mean IoU) ([\d.]+\d)")
 
 
 def interval(values):
-    low, high = bootstrap_interval(values)
-    return {"mean": float(np.mean(values)), "low": float(low), "high": float(high)}
+    """The same text as in results/TABLES.md, such as "3.7 [1.2, 6.9]", in the words of the website."""
+    mean, low, high = re.findall(r"-?[\d.]+", percent(values))
+    return f"{mean}% ({low} to {high})"
 
 
 def tasks():
