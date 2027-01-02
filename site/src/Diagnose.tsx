@@ -4,6 +4,7 @@ const NAMES: Record<string, string> = {
   "gpt-oss-120b": "gpt-oss-120b, direct question, a much larger model",
   "gpt-oss-20b": "gpt-oss-20b, direct question",
   "qwen3-4b_direct": "Qwen3-4B, direct question",
+  "qwen3-4b_thinking": "Qwen3-4B, with thinking",
   "qwen3-4b_3shot": "Qwen3-4B, with 3 solved examples",
   "qwen3-4b fine-tuned (3 seeds)": "Qwen3-4B, fine-tuned (3 seeds)",
 };

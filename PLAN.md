@@ -1,9 +1,10 @@
 # Plan and status
 
 **Now:** all tasks, the website and the dataset are public. The vLLM load test is done.
-**Next step:** when the quota resets (2027-01-02, 00:00 UTC) submit `diagnose 5`, `repair 11 qwen35b-1`, `repair 11 qwen35b-2` and
-`repair 11 coder30b`, at most two at a time. Then read at least 30 failures, and write up everything (Phase 7).
-The user still has to report the TRL problem below in their own words.
+**Next step:** the main Repair runs are on Kaggle since 2027-01-02: `qwen35b-1` and `coder30b` first, then `qwen35b-2` as far as the
+quota goes. About 14 GPU hours were left that afternoon. What is missing after that runs when the quota resets on
+2027-01-09, together with `python kaggle/submit.py diagnose 5` (79 answers of the thinking baseline are missing). Then read at least
+30 failures, and write up everything (Phase 7). The user still has to report the TRL problem below in their own words.
 
 | Phase | Status |
 | --- | --- |

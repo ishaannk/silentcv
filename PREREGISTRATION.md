@@ -108,6 +108,8 @@ Written on 2026-12-30, before any model saw the five new tasks.
 
 ## Changes
 
+- 2027-01-02: the thinking baseline reached the time limit of its job after 161 of 240 answers. This time they were saved. We
+  ask only the missing 79, with the same settings, when there is GPU time again (after 2027-01-09). It has no score until then.
 - 2027-01-01: the speed test with our real prompts (about 3,400 tokens in, 128 out) was slower in vLLM than in plain Hugging Face
   `generate`. We did not expect that, so this is an explanation made afterwards: on a T4, vLLM cannot use its fast attention code
   and reads long prompts slowly. To test it we run both again with short prompts. If the explanation is right, vLLM must
